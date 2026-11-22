@@ -90,7 +90,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 .kvdd{position:relative;display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px;text-align:center;min-width:0;line-height:1.25}.c.isi .kvdd>button{width:100%;height:36px;padding:0 8px;font-size:13px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kvdd .pp{position:fixed;top:0;left:0;width:max-content;z-index:60;margin:0;background:var(--pn);border:1px solid var(--line);border-radius:6px;padding:4px 8px;box-shadow:0 6px 18px rgba(0,0,0,.45);text-align:left}.kvdd .pp[hidden]{display:none}.c.isi.kvi .kvdd .pp label.ck{height:34px}
 .kvh0 input.sm{width:38px;height:26px;padding:0 4px;text-align:center;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;background:var(--pn2);color:var(--ink)}
 </style></head><body><div id="ld" class="on" role="status" aria-live="polite"><div class="sp"></div><div class="t" id="ldt">Membaca database...</div><div class="m" id="ldm">Menghubungkan ke database...</div><button type="button" id="ldr">Sinkron ulang</button></div><main>
-<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.5.5</a></h1></div>
+<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.6.2</a></h1></div>
 <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" class="on" aria-selected="true">Rekap</button><button type="button" role="tab" id="t4" aria-selected="false">Trend Termin</button></div>
 <div id="pg1"><button type="button" class="po1" id="bm" style="margin-bottom:12px">Master</button><section class="p gen"><div id="sm"></div></section><div class="po2"><button type="button" class="po1" id="bd">Alokasi DPD</button><button type="button" class="po1" id="br">Alokasi Raw</button><button type="button" class="po1" id="bk">Alokasi Kanvas</button></div></div>
 <div id="pop" hidden><div class="pb"><div class="ph"><b id="pt"></b><button type="button" id="pc" aria-label="Tutup">&#10005;</button></div>
@@ -141,13 +141,16 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 </div>
 <div id="pg6" hidden>
 <section class="p gen"><div class="alt">Upload</div>
-<div class="r"><div class="n">Target</div><div class="m" id="raw_target_name">Belum ada file</div><div><label class="bt">Upload Target<input type="file" hidden accept=".xlsx,.xlsm,.csv" id="raw_target_file"></label></div></div>
-<div class="r"><div class="n">Plan</div><div class="m" id="raw_plan_name">Belum ada file</div><div><label class="bt">Upload Plan<input type="file" hidden accept=".xlsx,.xlsm,.csv" id="raw_plan_file"></label></div></div>
-<div class="r"><div class="n">Stock Akhir</div><div class="m" id="raw_stock_name">Belum ada file</div><div><label class="bt">Upload Stock<input type="file" hidden accept=".xlsx,.xlsm,.csv" id="raw_stock_file"></label></div></div>
-<div class="m" id="raw_upload_msg" style="margin-top:8px;white-space:normal"></div></section>
+<div class="c t k"><div class="bg"><button class="g" type="button" id="raw_hb" aria-expanded="false" aria-controls="raw_hp" title="Format file yang diupload" style="font-weight:600">?</button><label class="bt" id="raw_ulb">Upload file<input type="file" hidden multiple accept=".xlsx,.xlsm,.csv" id="raw_fa"></label></div><button class="dg" type="button" id="raw_rs" style="margin-left:auto">Reset</button></div>
+<div id="raw_src" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)"></div>
+<div id="raw_hp" class="hp" hidden>
+<b>Target</b><span>TOKO, PRDCD/PLU, TARGET, NPB</span>
+<b>Plan</b><span>TOKO dan PLAN PICKING (nilai 1 yang digunakan)</span>
+<b>Stock Akhir</b><span>PLU/PLUKODE dan STOCK AKHIR</span></div>
+<div class="m" id="raw_um" style="margin-top:8px;white-space:normal"></div><div id="raw_ul" style="margin-top:6px"></div></section>
 <section class="p gen"><div class="alt">Alokasi</div>
 <div class="raw_controls"><label>x Minor<input type="number" id="raw_xminor" min="0" step="1" inputmode="numeric" placeholder="Contoh: 10"></label><button type="button" id="raw_go">Hitung Alokasi</button></div>
-<div class="m" id="raw_msg" style="margin-top:12px;white-space:normal"></div><div id="raw_downloads" style="margin-top:10px"></div><div class="m" style="margin-top:8px">Hasil ekspor: satu file ZIP berisi CSV seluruh item Basic dan Terkait.</div></section>
+<div class="m" id="raw_msg" style="margin-top:12px;white-space:normal"></div><div id="raw_downloads" style="margin-top:10px"></div><div class="m" style="margin-top:8px">Hasil ekspor: satu ZIP berisi CSV per PLU dan kelseasonal.csv.</div></section>
 </div>
 <div id="pg5" hidden>
 <section class="p gen"><div class="alt">Upload</div>
@@ -171,7 +174,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 </div>
 </div></div>
 <div id="pg4" hidden><section class="p gen"><div class="sg"><button type="button" class="g on" data-v="k">Kumulatif</button><button type="button" class="g" data-v="h">Per hari</button></div><div class="m" id="trn" style="margin:0 0 8px;white-space:normal"></div><div class="trw" id="trw"></div></section></div>
-<footer>Resep Rahasia Krabby Patty <span id="fv">v1.5.6</span> @2026 &bull; Zie Project</footer>
+<footer>Resep Rahasia Krabby Patty <span id="fv">v1.6.2</span> @2026 &bull; Zie Project</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.5/html2canvas.min.js"></script>
@@ -801,8 +804,22 @@ function alkDlAll(fs,pl){const go=[()=>alkKel(pl),...fs.map(([u,n])=>()=>{const 
 $('#al_go').onclick=alkCalc;
 // ======== ALOKASI RAW: input sementara, tidak disimpan ke database maupun localStorage ========
 const RAW={target:null,plan:null,stock:null,urls:[]};
-const rawSetName=(k,f)=>{RAW[k]=f;$('#raw_'+k+'_name').textContent=f?f.name:'Belum ada file';$('#raw_upload_msg').textContent='';$('#raw_downloads').innerHTML='';$('#raw_msg').textContent=''};
-for(const k of ['target','plan','stock'])$('#raw_'+k+'_file').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;rawSetName(k,f);};
+const RAWN={target:['Target','baris'],plan:['Plan','toko'],stock:['Stock Akhir','PLU']};
+function rawStat(){const box=$('#raw_src');box.innerHTML='';
+ for(const k of ['target','plan','stock']){const f=RAW[k],el=document.createElement('div');el.className='r';
+  el.innerHTML=`<div class="n">${RAWN[k][0]}</div>
+  <div class="m" title="${f?esc(f.name):''}">${f?esc(f.name):''}</div>
+  ${f?'<div><b>Siap digunakan</b></div><div><button type="button" class="g" data-k="'+k+'" title="Hapus file">&times;</button></div>':'<div style="grid-column:3/-1;text-align:right"><span class="e">Belum ada data</span></div>'}`;
+  box.appendChild(el)}}
+$('#raw_src').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;RAW[b.dataset.k]=null;rawStat();$('#raw_um').textContent='';$('#raw_ul').innerHTML='';$('#raw_downloads').innerHTML='';$('#raw_msg').textContent=''};
+$('#raw_hb').onclick=()=>{const h=$('#raw_hp');h.hidden=!h.hidden;$('#raw_hb').setAttribute('aria-expanded',String(!h.hidden))};
+let rawResetTimer;
+$('#raw_rs').onclick=()=>{const b=$('#raw_rs');if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent='Yakin? Klik lagi';clearTimeout(rawResetTimer);rawResetTimer=setTimeout(()=>{b.classList.remove('ask');b.textContent='Reset'},5000);return}
+ clearTimeout(rawResetTimer);b.classList.remove('ask');b.textContent='Reset';
+ for(const k of ['target','plan','stock'])RAW[k]=null;
+ for(const u of RAW.urls)URL.revokeObjectURL(u);RAW.urls=[];
+ $('#raw_fa').value='';$('#raw_xminor').value='';$('#raw_um').textContent='';$('#raw_ul').innerHTML='';$('#raw_downloads').innerHTML='';$('#raw_msg').textContent='';$('#raw_msg').className='m';rawStat()};
+
 function rawTargetRows(r){
  const h=alkHead(r,x=>x==='TOKO');if(!h)throw Error('Kolom TOKO tidak ditemukan pada Target. Format wajib: TOKO, PRDCD, TARGET, NPB.');
  const[n,b]=h,ix=(...a)=>pick(n,...a),it=ix(x=>x==='TOKO',x=>x==='KODE TOKO'),ip=ix(x=>x==='PRDCD',x=>x==='PLU',x=>x==='PLUKODE'),iq=ix(x=>x==='TARGET'),inpb=ix(x=>x==='NPB');
@@ -810,32 +827,52 @@ function rawTargetRows(r){
  const out=new Map();for(const x of b){const t=K(x[it]).toUpperCase(),p=K(x[ip]),q=NUM(x[iq]),np=NUM(x[inpb]);if(!t||!p)continue;const key=t+'|'+PK(p);let v=out.get(key);if(!v)out.set(key,{t,p,target:0,npb:0});v.target+=q;v.npb+=np}
  return out;
 }
+function rawDetect(f,r){
+ const nm=String(f.name||'').toLowerCase();
+ let k=/target|sasaran|tgt/.test(nm)?'target':/plan|picking/.test(nm)?'plan':/stock|stok/.test(nm)?'stock':null;
+ const validate=(key)=>key==='target'?rawTargetRows(r):key==='plan'?alkPlan(r):alkStock(r);
+ if(k){validate(k);return k}
+ const found=[];for(const key of ['target','plan','stock']){try{validate(key);found.push(key)}catch(e){}}
+ if(found.length===1)return found[0];
+ if(found.length>1)throw Error('Jenis file terdeteksi lebih dari satu. Ubah nama file menjadi Target, Plan, atau Stock Akhir.');
+ throw Error('Jenis file tidak dikenali. Pastikan kolom sesuai format Target, Plan, atau Stock Akhir.');
+}
+$('#raw_fa').onchange=async e=>{const inp=e.target,fs=[...inp.files],um=$('#raw_um');inp.value='';if(!fs.length)return;
+ await runFiles(fs,$('#raw_ul'),um,inp.parentNode,async(f,pre)=>{
+  um.textContent=pre+'membaca file. File besar bisa membutuhkan waktu...';await tick();
+  let[r]=await sheet(f,'');if(!r||!r.length)throw Error('File kosong.');
+  if(r[0]&&r[0].length===1&&typeof r[0][0]==='string'&&r[0][0].includes('|'))r=r.map(x=>x&&typeof x[0]==='string'?x[0].split('|'):x);
+  const k=rawDetect(f,r),v=k==='target'?rawTargetRows(r).size:k==='plan'?alkPlan(r).size:alkStock(r).size;
+  RAW[k]=f;rawStat();return'['+RAWN[k][0]+'] '+fn(v)+' '+RAWN[k][1];
+ },rawStat)};
+rawStat();
 async function rawCalc(){const go=$('#raw_go'),msg=$('#raw_msg'),dl=$('#raw_downloads');go.disabled=true;msg.className='m';msg.textContent='';dl.innerHTML='';
  try{
   if(!RAW.target||!RAW.plan||!RAW.stock)throw Error('Upload ketiga file terlebih dahulu: Target, Plan, dan Stock Akhir.');
   const xm=Math.max(0,Math.floor(NUM($('#raw_xminor').value)));if(!xm)throw Error('Isi x Minor dengan angka lebih dari 0.');
-  msg.textContent='Membaca file dan database Master...';await tick();
-  const [[tr],[pr],[sr],[ms,tk,im]]=await Promise.all([sheet(RAW.target,''),sheet(RAW.plan,''),sheet(RAW.stock,''),Promise.all(['master','toko','item'].map(get))]);
-  const tg=rawTargetRows(tr),PL=alkPlan(pr),ST=alkStock(sr),ST7=alkStock7(ST),M0=ms||new Map(),T0=tk||new Map(),I0=im||new Map();
+  msg.textContent='Membaca file dan Master Stock (Minor)...';await tick();
+  const [[tr],[pr],[sr],ms]=await Promise.all([sheet(RAW.target,''),sheet(RAW.plan,''),sheet(RAW.stock,''),get('master')]);
+  const tg=rawTargetRows(tr),PL=alkPlan(pr),ST=alkStock(sr),ST7=alkStock7(ST),M0=ms||new Map();
   if(!tg.size)throw Error('Tidak ada baris Target yang valid.');
   msg.textContent='Menghitung alokasi...';await tick();
   const entries=[...tg.entries()].map(([key,v],i)=>[key,[v.t,v.p,0,0,v.target],v.npb,i]).sort((a,b)=>{const ra=a[1][4]>0?a[2]/a[1][4]:Infinity,rb=b[1][4]>0?b[2]/b[1][4]:Infinity;return ra-rb||a[3]-b[3]});
-  const used=new Map(),stop=new Set(),rows=[];let n=0;
+  const used=new Map(),stop=new Set(),rows=[];
   for(const[key,v,npb]of entries){const[t,p,,,Q]=v;const pk=PK(p);let stock=ST.get(pk);if(stock===undefined&&K(p).length<=7)stock=ST7.get(PK(K(p).slice(-7)));if(stock==null||!PL.has(K(t).toUpperCase()))continue;
-   const M=M0.get(p)||[],I=I0.get(p)||[],zn=String(z(M[1])).trim(),p1=String(z(I[1])).trim(),p2=String(z(I[2])).trim(),mn=NUM(M[6]),fr=NUM(M[3]),ac=NUM(M[4]);
+   const M=M0.get(p)||[],mn=NUM(M[6]);
    if(!(mn>0))continue;
    const dasar=Math.max(0,Q-npb);let q=Math.floor(dasar/mn+1e-9)*mn;q=Math.min(q,mn*xm);
    if(q>0){if(stop.has(pk))q=0;else{const u=(used.get(pk)||0)+q;if(u>stock){stop.add(pk);q=0}else used.set(pk,u)}}
-   if(q<=0)continue;const T=T0.get(t)||[];rows.push({al:z(M[2]),am:z(T[1]),kota:z(T[3]),t,nt:z(T[0]),gab:'',p,pk,desc:z(M[0]),zn,p1,p2,kt:z(I[3]),fr,mn,ac,stock,tg:Q,npb,sisa:Q-npb,q,ctn:d(q,fr),rp:q*ac});n++;
+   if(q<=0)continue;rows.push({t,p,pk,stock,tg:Q,npb,sisa:Q-npb,q});
   }
-  if(!rows.length)throw Error('Tidak ada alokasi yang memenuhi syarat. Periksa Target, Plan, Stock Akhir, dan data Master.');
-  const H=['AM','KOTA','TOKO','NAMA TOKO','PLU','DESC','ZONA','POLA1','POLA2','KET NATARU','FRAC','MINOR','ACOST','STOCK_AKHIR','TARGET','NPB','SISA','QTY_ALOKASI','CTN_ALOKASI','RP_ALOKASI'],
-   mkDR=r=>[r.am,r.kota,r.t,r.nt,r.p,r.desc,r.zn,r.p1,r.p2,r.kt,r.fr,r.mn,r.ac,r.stock,r.tg,r.npb,r.sisa,r.q,+r.ctn.toFixed(4),+r.rp.toFixed(2)],
-   dt=new Date(),MB=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],bs=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1),dd=String(bs.getDate()).padStart(2,'0')+' '+MB[bs.getMonth()]+' '+String(bs.getFullYear()).slice(-2);
+  if(!rows.length)throw Error('Tidak ada alokasi yang memenuhi syarat. Periksa Target, Plan, Stock Akhir, dan nilai Minor di Master Stock.');
   for(const u of RAW.urls)URL.revokeObjectURL(u);RAW.urls=[];
   // Satu ZIP gabungan: seluruh item Basic dan Terkait, masing-masing satu CSV per PLU.
   const groups=new Map();for(const r of rows){let g=groups.get(r.pk);if(!g)groups.set(r.pk,g={name:String(r.p).replace(/[^\w.-]/g,'_'),lines:[]});g.lines.push(r.p+','+r.t+','+r.q)}
-  const zip=zipStore([...groups.values()].map(g=>[g.name+'.csv','PLU,TOKO,QTY\r\n'+g.lines.join('\r\n')+'\r\n']),'application/zip');
+  const storeSet=new Set(rows.map(r=>K(r.t).toUpperCase()));
+  const csvFiles=[...groups.values()].map(g=>[g.name+'.csv','PLU,TOKO,QTY\r\n'+g.lines.join('\r\n')+'\r\n']);
+  const seasonalCsv='kdtoko,kelompok\r\n'+[...storeSet].map(t=>t+',A').join('\r\n')+'\r\n';
+  csvFiles.push(['kelseasonal.csv',seasonalCsv]);
+  const zip=zipStore(csvFiles,'application/zip');
   const url=URL.createObjectURL(zip);RAW.urls.push(url);
   const box=document.createElement('div');box.className='rawdl';const a=document.createElement('a');a.className='dl';a.href=url;a.download='Item Raw.zip';a.textContent='Download Item Raw.zip';box.appendChild(a);dl.appendChild(box);
   msg.textContent='Perhitungan selesai. File hasil alokasi siap diunduh.';
@@ -1271,7 +1308,7 @@ async function boot(){const ld=$('#ld');
  catch(e){ld.className='on er';$('#ldt').textContent='Gagal membaca database';$('#ldm').className='m e';$('#ldm').textContent=(e&&e.message)||'Koneksi gagal.';$('#ldr').disabled=false}}
 $('#ldr').onclick=boot;boot();
 // versi aplikasi: sama dengan VER di sw.js (header, footer, dan cache service worker)
-const APP_VER='1.5.6';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
+const APP_VER='1.6.2';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
 {const hv=document.getElementById('hv'),C=['#ff4343','#ffcc00','#ffffff'];let k=0;hv.style.color=C[0];setInterval(()=>{k=(k+1)%3;hv.style.color=C[k]},1000)}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
