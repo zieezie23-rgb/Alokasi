@@ -90,7 +90,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 .kvdd{position:relative;display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px;text-align:center;min-width:0;line-height:1.25}.c.isi .kvdd>button{width:100%;height:36px;padding:0 8px;font-size:13px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kvdd .pp{position:fixed;top:0;left:0;width:max-content;z-index:60;margin:0;background:var(--pn);border:1px solid var(--line);border-radius:6px;padding:4px 8px;box-shadow:0 6px 18px rgba(0,0,0,.45);text-align:left}.kvdd .pp[hidden]{display:none}.c.isi.kvi .kvdd .pp label.ck{height:34px}
 .kvh0 input.sm{width:38px;height:26px;padding:0 4px;text-align:center;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;background:var(--pn2);color:var(--ink)}
 </style></head><body><div id="ld" class="on" role="status" aria-live="polite"><div class="sp"></div><div class="t" id="ldt">Membaca database...</div><div class="m" id="ldm">Menghubungkan ke database...</div><button type="button" id="ldr">Sinkron ulang</button></div><main>
-<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.6.3</a></h1></div>
+<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.6.5</a></h1></div>
 <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" class="on" aria-selected="true">Rekap</button><button type="button" role="tab" id="t4" aria-selected="false">Trend Termin</button></div>
 <div id="pg1"><button type="button" class="po1" id="bm" style="margin-bottom:12px">Master</button><section class="p gen"><div id="sm"></div></section><div class="po2"><button type="button" class="po1" id="bd">Alokasi DPD</button><button type="button" class="po1" id="bk">Alokasi Kanvas</button></div></div>
 <div id="pop" hidden><div class="pb"><div class="ph"><b id="pt"></b><button type="button" id="pc" aria-label="Tutup">&#10005;</button></div>
@@ -148,12 +148,12 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 <b>Rute</b><span>Upload tiap alokasi (nama file memuat kata Rute): toko, ritase, CAR, dan kelompok paket (dipisah baris kosong)</span>
 <b>Sudah alokasi</b><span>GAB (12 karakter), PLU (8), atau TOKO (4). Yang ada di file ini tidak ikut dialokasi</span></div>
 <div class="m" id="kv_um" style="margin-top:8px;white-space:normal"></div><div id="kv_ul" style="margin-top:6px"></div></section>
-<section class="p gen"><div class="kvh0"><div class="alt">Alokasi</div><div class="kck"><label class="ck" title="Pola 1 Terkait: tercentang = hanya item KET NATARU = NATARU, tidak = semua item Terkait ikut. Target = QTY_TGT"><input type="checkbox" id="kv_nat">Nataru</label><label class="ck" title="Hasil di bawah angka ini tidak ikut hitungan Kelipatan CTN (tetap diikutkan sebagai ctn bulat); mulai angka ini dibulatkan turun ke Kelipatan CTN"><input type="checkbox" id="kv_mq">&gt;=<input type="text" class="sm" id="kv_mv" inputmode="numeric" maxlength="2" value="10" aria-label="Batas ctn"></label><label class="ck" title="Daftar item RIT1 dan RIT2 dibuat sama"><input type="checkbox" id="kv_same">Item Sama</label><label class="ck" title="Rentang ctn per paket diperkecil: CAR A 90-110, CAR B 180-220, CAR C 190-230. Tidak tercentang: A 130-180, B 180-240, C 200-260"><input type="checkbox" id="kv_as">AMDK/SYRUP</label></div></div><div class="c isi kvi">
-<label>Min stock (ctn)<input type="number" id="kv_ms" min="0" step="1" inputmode="numeric"></label>
-<label title="Batas qty per baris (toko x PLU). Hasil di atas batas dipotong ke batas, kosong = tanpa batas">Max Ctn<input type="number" id="kv_mx" min="0" step="1" inputmode="numeric"></label>
+<section class="p gen"><div class="kvh0"><div class="alt">Alokasi</div><div class="kck"><label class="ck" title="Pola 1 Terkait: tercentang = hanya item KET NATARU = NATARU, tidak = semua item Terkait ikut. Target = QTY_TGT"><input type="checkbox" id="kv_nat">Nataru</label><label class="ck" title="Hasil di bawah angka ini tidak ikut hitungan Kelipatan Minor (hanya dibulatkan turun ke 1 minor); mulai angka ini dibulatkan turun ke Kelipatan Minor"><input type="checkbox" id="kv_mq">&gt;=<input type="text" class="sm" id="kv_mv" inputmode="numeric" maxlength="2" value="10" aria-label="Batas ctn"></label><label class="ck" title="Daftar item RIT1 dan RIT2 dibuat sama"><input type="checkbox" id="kv_same">Item Sama</label><label class="ck" title="Rentang ctn per paket diperkecil: CAR A 90-110, CAR B 180-220, CAR C 190-230. Tidak tercentang: A 130-180, B 180-240, C 200-260"><input type="checkbox" id="kv_as">AMDK/SYRUP</label></div></div><div class="c isi kvi">
+<label title="Batas minimal stock (ctn). Hanya berlaku untuk item Terkait, item Basic tidak dibatasi">Min stock (ctn)<input type="number" id="kv_ms" min="0" step="1" inputmode="numeric"></label>
+<label title="Batas qty per baris (toko x PLU) dalam kelipatan MINOR. Contoh: isian 5 dan minor 60 = batas 300 pcs. Hasil di atas batas dipotong ke batas, kosong = tanpa batas">Max (× minor)<input type="number" id="kv_mx" min="0" step="1" inputmode="numeric"></label>
 <label>Max item<input type="number" id="kv_mi" min="0" step="1" inputmode="numeric"></label>
 <label>Max paket<input type="number" id="kv_mp" min="0" step="1" inputmode="numeric"></label>
-<label>Kelipatan CTN<input type="number" id="kv_kl" min="0" step="1" inputmode="numeric"></label>
+<label title="Qty dibulatkan turun ke kelipatan MINOR (pcs). Contoh: isian 5 dan minor 6 = kelipatan 30 pcs. Kosong = kelipatan 1 minor">Kelipatan Minor<input type="number" id="kv_kl" min="0" step="1" inputmode="numeric"></label>
 <label title="Maksimal item (PLU) berbeda untuk tiap kategori yang dipilih di sebelahnya. Berlaku di tiap paket dan tiap rit. Kosong = tanpa batas">Kategori<input type="number" id="kv_gp" min="0" step="1" inputmode="numeric"></label>
 <div class="kvdd" title="Pilih kategori yang dibatasi (boleh lebih dari satu)"><span>Pilihan kategori</span><button type="button" id="kv_gc_b">Semua</button><div class="pp" id="kv_gc_p" hidden></div></div>
 <div class="kvb"><button id="kv_go">Hitung alokasi</button><a class="dl" href="#" id="kv_dl" hidden>Unduh</a></div></div>
@@ -161,7 +161,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 </div>
 </div></div>
 <div id="pg4" hidden><section class="p gen"><div class="sg"><button type="button" class="g on" data-v="k">Kumulatif</button><button type="button" class="g" data-v="h">Per hari</button></div><div class="m" id="trn" style="margin:0 0 8px;white-space:normal"></div><div class="trw" id="trw"></div></section></div>
-<footer>Resep Rahasia Krabby Patty <span id="fv">v1.6.3</span> @2026 &bull; Zie Project</footer>
+<footer>Resep Rahasia Krabby Patty <span id="fv">v1.6.5</span> @2026 &bull; Zie Project</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.5/html2canvas.min.js"></script>
@@ -927,9 +927,10 @@ function kvBook(res,dt){
   ['xl/workbook.xml',HD+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="'+RT.slice(0,-1)+'"><sheets><sheet name="KEBUTUHAN" sheetId="1" r:id="rId1"/><sheet name="PAKET" sheetId="2" r:id="rId2"/><sheet name="RINGKASAN PAKET" sheetId="3" r:id="rId3"/><sheet name="Detail" sheetId="4" r:id="rId5"/></sheets></workbook>'],
   ['xl/_rels/workbook.xml.rels',HD+'<Relationships '+NS+'><Relationship Id="rId1" Type="'+RT+'worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+RT+'worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="'+RT+'worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="'+RT+'styles" Target="styles.xml"/><Relationship Id="rId5" Type="'+RT+'worksheet" Target="worksheets/sheet4.xml"/></Relationships>'],
   ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',S1],['xl/worksheets/sheet2.xml',S2],['xl/worksheets/sheet3.xml',S3],['xl/worksheets/sheet4.xml',S4]])}
-// qty alokasi (ctn) = rounddown(ctn sisa); dibulatkan turun ke Kelipatan CTN (tanpa centang >=5/>=10: semua qty, jadi di bawah kelipatan hasilnya 0 dan baris dibuang) (isian kosong = tanpa pembulatan, awal = 5)
-// mc (isian >=): hasil di bawah mc tidak ikut hitungan Kelipatan CTN (tetap ctn bulat, tidak dibuang). Mulai mc ke atas dibulatkan turun ke kelipatan
-const kvQc=(cs,kl,mc)=>{let q=Math.floor(Math.max(0,cs)+1e-9);if(kl>1&&q>=(mc||0)&&(!mc||q>kl))q=Math.floor(q/kl)*kl;return q};
+// qty alokasi (pcs) dibulatkan turun ke Kelipatan MINOR: kelipatan = isian x MINOR (isian kosong = 1 minor). Tanpa centang >=: semua qty, jadi di bawah kelipatan hasilnya 0 dan baris dibuang
+// mc (isian >=, dalam ctn): hasil di bawah mc ctn tidak ikut hitungan Kelipatan (hanya dibulatkan turun ke 1 minor, tidak dibuang). Mulai mc ke atas dibulatkan turun ke kelipatan
+const kvR=v=>Math.round(v*1e6)/1e6;
+const kvQm=(b,fr,mn,kl,mc)=>{b=Math.max(0,b);let q=Math.floor(b/mn+1e-9)*mn;if(kl>1&&(!mc||q/fr>=mc-1e-9)){const u=kl*mn;q=Math.floor(b/u+1e-9)*u}return q};
 // ---- paket per kelompok RUTE: maks 8 toko; CAR A 130-180 (hanya dengan A), CAR B 180-240 (boleh campur B dan C) [dengan centang AMDK/SYRUP: A 90-110, B 180-220, C 190-230; lihat kvLo/kvHi], CAR C 200-260 (hanya dengan C); satu kelompok (ritase boleh campur, paket campur jadi rit terbesar); bila lebih dari batas dibagi serata mungkin
 const KV_TOL=0.97;let KV_MIN=180,KV_MAX=240;const KV_TK=8;let KV_CONC=false;
 let KV_AS=false;const kvFk=r=>(r.carA?'\u0004':'')+'\u0005'+r.kel,kvA=k=>String(k).includes('\u0004'),kvLo=A=>KV_AS?(A===true?90:A==='C'?190:180):(A===true?130:A==='C'?200:180),kvDf=A=>kvLo(A),kvHi=A=>KV_AS?(A===true?110:A==='C'?230:220):(A===true?180:A==='C'?260:240);// mode paket: true = CAR A (130-180), false = CAR B / campur B+C (180-240), 'C' = hanya CAR C (200-260); bila KV_AS (centang AMDK/SYRUP): A 90-110, B 180-220, C 190-230
@@ -988,14 +989,14 @@ const kvSrt=(a,b)=>String(a).localeCompare(String(b),'id',{numeric:true});
 const kvRit=(st,g)=>{const C=new Map();for(const t of st){const v=g.rt.get(t)||'',a=C.get(v)||[0,0];a[0]++;a[1]+=g.st.get(t)||0;C.set(v,a)}
  let b=null,ba=null;for(const[v,a]of C)if(b===null||a[0]>ba[0]||a[0]===ba[0]&&(a[1]>ba[1]||a[1]===ba[1]&&kvSrt(v,b)>0)){b=v;ba=a}return b===null?'':b};
 const KV_TOKO=10; // batas minimal total ctn per toko
-function kvTokoMin(rows){const T=new Map();for(const r of rows)T.set(r.t,(T.get(r.t)||0)+r.ctn);return rows.filter(r=>T.get(r.t)>=KV_TOKO)}
+function kvTokoMin(rows){const T=new Map();for(const r of rows)T.set(r.t,kvR((T.get(r.t)||0)+r.ctn));return rows.filter(r=>T.get(r.t)>=KV_TOKO)}
 function kvKelompok(rows){const G=new Map();
- for(const r of rows){const key=kvFk(r);let g=G.get(key);if(!g)G.set(key,g={key,rit:r.rit0||'',A:!!r.carA,zg:new Set(),st:new Map(),sz:new Map(),cr:new Map(),rt:new Map()});g.rt.set(r.t,r.rit0??r.rit??'');g.zg.add(r.zg||'-');g.sz.set(r.t,r.zg||'-');g.cr.set(r.t,String(r.car||'').trim().toUpperCase()||'-');g.st.set(r.t,(g.st.get(r.t)||0)+r.ctn)}
+ for(const r of rows){const key=kvFk(r);let g=G.get(key);if(!g)G.set(key,g={key,rit:r.rit0||'',A:!!r.carA,zg:new Set(),st:new Map(),sz:new Map(),cr:new Map(),rt:new Map()});g.rt.set(r.t,r.rit0??r.rit??'');g.zg.add(r.zg||'-');g.sz.set(r.t,r.zg||'-');g.cr.set(r.t,String(r.car||'').trim().toUpperCase()||'-');g.st.set(r.t,kvR((g.st.get(r.t)||0)+r.ctn))}
  return G}
 function kvBentukPaket(G){const P=[],L=[];KV_CONC=true;
  // hasil satu kelompok: {pk:[{st,c}], rest:[toko]}; ukuran = total ctn yang masuk paket
  const pak=(list,mode)=>{const r=kvSubPack(list,mode);if(!r)return{pk:[],rest:list.map(x=>x[0]),c:0};
-   const pk=r.pk.map(m=>({st:m.map(i=>r.list[i][0]),c:m.reduce((a,i)=>a+r.list[i][1],0),A:mode}));return{pk,rest:r.rest.map(x=>x[0]),c:pk.reduce((a,p)=>a+p.c,0)}};
+   const pk=r.pk.map(m=>({st:m.map(i=>r.list[i][0]),c:kvR(m.reduce((a,i)=>a+r.list[i][1],0)),A:mode}));return{pk,rest:r.rest.map(x=>x[0]),c:pk.reduce((a,p)=>a+p.c,0)}};
  // satu tahap untuk satu mode paket: (sisa dari pembagian per sub-kelompok; kini satu kelompok = satu sub-kelompok) dipakai bila ctn masuk paket >= KV_TOL x hasil sekaligus
  const stg=(g,list,mode)=>{if(!list.length)return{pk:[],rest:[]};
    let best=pak(list,mode);const by=new Map();for(const x of list){const k=g.sz.get(x[0]);let a=by.get(k);if(!a)by.set(k,a=[]);a.push(x)}
@@ -1017,29 +1018,30 @@ function kvBentukPaket(G){const P=[],L=[];KV_CONC=true;
 function kvPilihPaket(P,L,rows,o){const mc=o.mc||0,m5=mc>0,lim=o.mxp!=null?o.mxp:Infinity,minRem=m5?mc:1;
  const RS=new Map();for(const r of rows){r.q0=r.q;let a=RS.get(r.t);if(!a)RS.set(r.t,a=[]);a.push(r)}
  let used=new Map();const acc=[],D=[],cnt=new Map(),byPK=new Map();
- const rn=r=>Math.round(r.q/r.fr),sv=(r,c)=>{r.q=c*r.fr;r.ctn=c;r.rp=r.q*r.ac},ct=t=>RS.get(t).reduce((a,r)=>a+r.ctn,0),
-  // qty baris dibatasi sisa stock (Basic 100%, Terkait 90% lewat r.cap)
-  lm=r=>{const rem=r.cap-(used.get(r.pk)||0);let nq=Math.max(0,Math.min(r.q0,Math.floor(rem/r.fr+1e-9)*r.fr));if(m5&&Math.round(nq/r.fr)<mc)nq=0;return nq},
-  free=t=>{for(const r of RS.get(t)){used.set(r.pk,(used.get(r.pk)||0)-r.q);sv(r,0)}},
-  back=t=>{for(const r of RS.get(t))sv(r,Math.round(r.q0/r.fr))},
+ const rn=r=>r.q/r.fr,svq=(r,q)=>{r.q=q;r.ctn=kvR(q/r.fr);r.rp=r.q*r.ac},ct=t=>kvR(RS.get(t).reduce((a,r)=>a+r.ctn,0)),
+  // qty baris dibatasi sisa stock (Basic 100%, Terkait 90% lewat r.cap), dibulatkan turun ke kelipatan minor baris (r.un)
+  lm=r=>{const rem=r.cap-(used.get(r.pk)||0);let nq=Math.max(0,Math.min(r.q0,Math.floor(rem/r.un+1e-9)*r.un));if(m5&&nq/r.fr<mc-1e-9)nq=0;return nq},
+  free=t=>{for(const r of RS.get(t)){used.set(r.pk,(used.get(r.pk)||0)-r.q);svq(r,0)}},
+  back=t=>{for(const r of RS.get(t))svq(r,r.q0)},
   // pakai stock untuk satu toko; toko yang jadi < KV_TOKO ctn tidak diikutkan (stock dikembalikan)
-  fit=t=>{for(const r of RS.get(t)){sv(r,Math.round(lm(r)/r.fr));used.set(r.pk,(used.get(r.pk)||0)+r.q)}if(ct(t)<KV_TOKO){free(t);return false}return true},
-  peek=t=>{let s=0;for(const r of RS.get(t))s+=Math.round(lm(r)/r.fr);return s};
+  fit=t=>{for(const r of RS.get(t)){svq(r,lm(r));used.set(r.pk,(used.get(r.pk)||0)+r.q)}if(ct(t)<KV_TOKO){free(t);return false}return true},
+  peek=t=>{let s=0;for(const r of RS.get(t))s+=lm(r)/r.fr;return kvR(s)};
  const coba=p=>{const lo=kvLo(p.A),sU=new Map(used),log=[],cl=[],keep=[],out=[];
   for(const t of p.st){for(const r of RS.get(t))log.push([r,r.q]);(fit(t)?keep:out).push(t)}
-  let c=keep.reduce((a,t)=>a+ct(t),0);
+  let c=kvR(keep.reduce((a,t)=>a+ct(t),0));
   if(c<lo){// donor stock: ambil kelebihan PLU yang sama dari paket terpilih (kelebihan di atas batas bawah paket donor)
    for(const t of keep)for(const r of RS.get(t)){if(!(r.q<r.q0))continue;const need=lo-c;if(need<=0)break;
-    const want=Math.min(need,Math.round(r.q0/r.fr)-rn(r));if(want<=0||(m5&&rn(r)+want<mc))continue;
-    const dn=(byPK.get(r.pk)||[]).filter(x=>x.p.c>kvLo(x.p.A)&&rn(x.r)>minRem).sort((a,b)=>b.p.c-a.p.c);let got=0;
-    for(const x of dn){if(got>=want)break;const gv=Math.min(want-got,x.p.c-kvLo(x.p.A),rn(x.r)-minRem,ct(x.r.t)-KV_TOKO);if(gv<=0)continue;
-     log.push([x.r,x.r.q]);cl.push([x.p,x.p.c]);sv(x.r,rn(x.r)-gv);x.p.c-=gv;got+=gv}
-    if(got>0){log.push([r,r.q]);sv(r,rn(r)+got);c+=got}}}
+    const u=r.un,f=r.fr,fl=v=>Math.floor(v/u+1e-9)*u,minP=m5?Math.max(u,mc*f):u;
+    const wantP=Math.min(Math.ceil(need*f/u-1e-9)*u,r.q0-r.q);if(wantP<=0||(m5&&(r.q+wantP)/f<mc-1e-9))continue;
+    const dn=(byPK.get(r.pk)||[]).filter(x=>x.p.c>kvLo(x.p.A)&&x.r.q>minP).sort((a,b)=>b.p.c-a.p.c);let got=0;
+    for(const x of dn){if(got>=wantP)break;const gv=Math.min(wantP-got,fl((x.p.c-kvLo(x.p.A))*f),fl(x.r.q-minP),fl((ct(x.r.t)-KV_TOKO)*f));if(gv<=0)continue;
+     log.push([x.r,x.r.q]);cl.push([x.p,x.p.c]);svq(x.r,x.r.q-gv);x.p.c=kvR(x.p.c-gv/f);got+=gv}
+    if(got>0){log.push([r,r.q]);svq(r,r.q+got);c=kvR(c+got/f)}}}
   const ok=c>=lo&&keep.every(t=>ct(t)>=KV_TOKO);
-  if(!ok){for(let i=log.length-1;i>=0;i--){const[r,q]=log[i];sv(r,Math.round(q/r.fr))}for(let i=cl.length-1;i>=0;i--)cl[i][0].c=cl[i][1];used=sU;
+  if(!ok){for(let i=log.length-1;i>=0;i--){const[r,q]=log[i];svq(r,q)}for(let i=cl.length-1;i>=0;i--)cl[i][0].c=cl[i][1];used=sU;
    for(const t of p.st){back(t);D.push({t,g:p.g})}return false}
   for(const t of out){back(t);D.push({t,g:p.g})}
-  p.st=keep;p.c=keep.reduce((a,t)=>a+ct(t),0);p.rit=kvRit(keep,p.g);acc.push(p);
+  p.st=keep;p.c=kvR(keep.reduce((a,t)=>a+ct(t),0));p.rit=kvRit(keep,p.g);acc.push(p);
   for(const t of keep)for(const r of RS.get(t))if(r.q>0){let l=byPK.get(r.pk);if(!l)byPK.set(r.pk,l=[]);l.push({r,p})}
   return true};
  // seimbang antar rit: bergantian satu paket per rit (di tiap rit paket terbesar dulu) agar stock tidak habis dipakai satu rit; tiap rit hanya Max paket yang diterima
@@ -1051,11 +1053,11 @@ function kvPilihPaket(P,L,rows,o){const mc=o.mc||0,m5=mc>0,lim=o.mxp!=null?o.mxp
  // toko sisa + toko dari paket yang tidak terpilih ditambahkan ke paket terpilih (kelompok sama) sampai mendekati batas atas; paket paling longgar dulu
  const cand=[...L.map(x=>({t:x.t,g:x.g})),...D];
  const crOf=t=>String(RS.get(t)[0].car||'').trim().toUpperCase();// prioritas CAR sama saat menambah toko ke paket
- for(const p of acc)p.c=p.st.reduce((a,t)=>a+ct(t),0);
+ for(const p of acc)p.c=kvR(p.st.reduce((a,t)=>a+ct(t),0));
  for(const p of [...acc].sort((a,b)=>a.c-b.c)){const hi=kvHi(p.A);
   while(p.st.length<KV_TK){let bi=-1,bc=0,bs=-1;const pc=new Set(p.st.map(crOf));
-   for(let i=0;i<cand.length;i++){if(cand[i].g.key!==p.g.key||p.A==='C'&&crOf(cand[i].t)!=='C')continue;const c=peek(cand[i].t),sm=pc.has(crOf(cand[i].t))?1:0;if(c>=KV_TOKO&&p.c+c<=hi&&(sm>bs||sm===bs&&c>bc)){bs=sm;bc=c;bi=i}}
-   if(bi<0)break;const[x]=cand.splice(bi,1);if(fit(x.t)){p.st.push(x.t);p.c+=ct(x.t)}}p.rit=kvRit(p.st,p.g)}
+   for(let i=0;i<cand.length;i++){if(cand[i].g.key!==p.g.key||p.A==='C'&&crOf(cand[i].t)!=='C')continue;const c=peek(cand[i].t),sm=pc.has(crOf(cand[i].t))?1:0;if(c>=KV_TOKO&&p.c+c<=hi+1e-9&&(sm>bs||sm===bs&&c>bc)){bs=sm;bc=c;bi=i}}
+   if(bi<0)break;const[x]=cand.splice(bi,1);if(fit(x.t)){p.st.push(x.t);p.c=kvR(p.c+ct(x.t))}}p.rit=kvRit(p.st,p.g)}
  return{acc,RS}}
 function kvNomor(S,G,P){const zk=p=>[...p.g.zg].sort(kvSrt)[0]||'',acc=[...S.acc].sort((a,b)=>kvSrt(a.rit,b.rit)||kvSrt(zk(a),zk(b))||b.c-a.c),res=[],inP=new Set();
  acc.forEach((p,i)=>{for(const t of p.st){inP.add(t);for(const r of S.RS.get(t))if(r.q>0){r.paket='Paket '+(i+1);r.rit=p.rit;res.push(r)}}});
@@ -1087,16 +1089,16 @@ async function kvCalc(){const jm=$('#kv_msg'),go=$('#kv_go'),out=$('#kv_res');go
    lolos++;
    const mn=NUM(M[6]),fr=NUM(M[3]),ac=NUM(M[4]),n=P.get(gab)||[0,0],AB=n[0],AI=n[1]-AB,target=Q,npx=AB+AI,sisa=p1==='basic'?target-npx:Math.max(0,target-npx);
    if(!(mn>0)||!(fr>0))continue;
-   if(mst!=null&&!(stock/fr>=mst))continue;
-   const cs=d(sisa,fr),qc=kvQc(mxc!=null?Math.min(cs,mxc):cs,kl,mc);const q=qc*fr;if(q<=0)continue;
-   const T=T0.get(t)||[],R=RK.get(tu)||{};rows.push({al:z(M[2]),am:z(T[1]),kota:z(T[3])||R.kota||'',t,nt:z(T[0])||R.nm||'',rit:R.rit||'',rit0:R.rit||'',car:R.car||'',jad:R.jad||'',zg:'K'+String(R.kel||0).padStart(2,'0'),kel:R.kel||0,carA:String(R.car||'').trim().toUpperCase()==='A',zn_:R.zn||'',gr_:R.gr||'',kec:R.kec||'',gab,p,pk,desc:z(M[0]),zn,kt:z(I[3]),fr,mn,ac,stock,cap:p1==='terkait'?Math.floor(stock*.9+1e-9):stock,tg:target,npb:npx,p1:p1.toUpperCase(),sisa,cs,q,ctn:d(q,fr),rp:q*ac})}
+   if(mst!=null&&p1==='terkait'&&!(stock/fr>=mst))continue;
+   const cs=d(sisa,fr),q=kvQm(mxc!=null?Math.min(sisa,mxc*mn):sisa,fr,mn,kl,mc);if(q<=0)continue;
+   const T=T0.get(t)||[],R=RK.get(tu)||{};rows.push({al:z(M[2]),am:z(T[1]),kota:z(T[3])||R.kota||'',t,nt:z(T[0])||R.nm||'',rit:R.rit||'',rit0:R.rit||'',car:R.car||'',jad:R.jad||'',zg:'K'+String(R.kel||0).padStart(2,'0'),kel:R.kel||0,carA:String(R.car||'').trim().toUpperCase()==='A',zn_:R.zn||'',gr_:R.gr||'',kec:R.kec||'',gab,p,pk,desc:z(M[0]),zn,kt:z(I[3]),fr,mn,ac,stock,cap:p1==='terkait'?Math.floor(stock*.9+1e-9):stock,tg:target,npb:npx,p1:p1.toUpperCase(),sisa,cs,q,un:(kl>1?kl:1)*mn,ctn:kvR(d(q,fr)),rp:q*ac})}
   // Max item berlaku per RIT: item dipilih bertahap (Basic dulu, baru Terkait) yang paling menambah jumlah paket per kelompok
   // (aturan paket: kvPack). Item yang tidak membantu terbentuknya paket tidak memakai slot; urutan ukuran qty hanya pemecah seri.
   let res=rows;
   if(mi!=null){const R=new Map();
    // Qty tiap item untuk penilaian dibatasi ke stock yang tersedia (Basic 100%, Terkait 90%), dibagi proporsional ke semua toko/rit; item tanpa stock tidak memakai slot
-   const SF=new Map();for(const r of res){let s=SF.get(r.pk);if(!s)SF.set(r.pk,s={a:r.fr>0?Math.floor(r.cap/r.fr+1e-9):0,q:0});s.q+=r.ctn}
-   for(const r of res){const sf=SF.get(r.pk),cv=sf.q>sf.a?Math.floor(r.ctn*sf.a/sf.q+1e-9):r.ctn;if(cv<=0)continue;let g=R.get(r.rit);if(!g)R.set(r.rit,g=new Map());let it=g.get(r.pk);if(!it)g.set(r.pk,it={b:r.p1==='BASIC'?0:1,c:0,z:new Map()});it.c+=cv;const zk=kvFk(r);let zm=it.z.get(zk);if(!zm)it.z.set(zk,zm=new Map());zm.set(r.t,(zm.get(r.t)||0)+cv)}
+   const SF=new Map();for(const r of res){let s=SF.get(r.pk);if(!s)SF.set(r.pk,s={a:r.fr>0?r.cap/r.fr:0,q:0});s.q+=r.ctn}
+   for(const r of res){const sf=SF.get(r.pk),cv=sf.q>sf.a?kvR(r.ctn*sf.a/sf.q):r.ctn;if(cv<=0)continue;let g=R.get(r.rit);if(!g)R.set(r.rit,g=new Map());let it=g.get(r.pk);if(!it)g.set(r.pk,it={b:r.p1==='BASIC'?0:1,c:0,z:new Map()});it.c+=cv;const zk=kvFk(r);let zm=it.z.get(zk);if(!zm)it.z.set(zk,zm=new Map());zm.set(r.t,(zm.get(r.t)||0)+cv)}
    const memo=new Map(),npk=(m,A)=>{const l=[...m].sort((x,y)=>x[0]<y[0]?-1:1),k=(A?'A#':'')+l.map(x=>x[1].toFixed(3)).sort().join('|');let v=memo.get(k);if(v===undefined){let T=0;for(const x of l)T+=x[1];const lo=kvLo(A);let nn=0,left=T;if(T>=lo){const r=kvSubPack(l,A);if(r){nn=r.pk.length;left=r.rest.reduce((a,x)=>a+x[1],0)}}v=[nn,nn+Math.min(.99,Math.max(0,left)/lo)];memo.set(k,v)}return v},
     mrg=(a,b)=>{const m=new Map(a);for(const[t,c]of b)m.set(t,(m.get(t)||0)+c);return m};
    const keep=new Set();let ri=0,GR=[...R];
@@ -1115,7 +1117,7 @@ async function kvCalc(){const jm=$('#kv_msg'),go=$('#kv_go'),out=$('#kv_res');go
      for(const rr of(rt==='*'?R.keys():[rt]))keep.add(rr+'\u0001'+best.pk);left.delete(best.pk);n++;jm.textContent='Memilih item: rit '+ri+' dari '+GR.length+' ('+n+'/'+mi+')';await tick()}}
    res=res.filter(r=>keep.has(r.rit+'\u0001'+r.pk))}
   // ===== Penentuan paket: lihat urutan di atas kvTokoMin. Item Sama (bila dicentang) mengulang seluruh perhitungan dengan daftar item yang sama di tiap rit =====
-  const hitung=r0=>{for(const r of r0){if(r.qo===undefined)r.qo=r.q;r.q=r.qo;r.ctn=d(r.q,r.fr);r.rp=r.q*r.ac}
+  const hitung=r0=>{for(const r of r0){if(r.qo===undefined)r.qo=r.q;r.q=r.qo;r.ctn=kvR(d(r.q,r.fr));r.rp=r.q*r.ac}
    const R1=kvTokoMin(r0),G=kvKelompok(R1),{P,L}=kvBentukPaket(G);return kvNomor(kvPilihPaket(P,L,R1,{mxp,mc:0}),G,P)};
   jm.textContent='Membentuk paket...';await tick();
   let B=hitung(res),base=res;const B0={np:B.np,mz:B.mz,uz:B.uz,nz_:B.nz_},skipN=B.skip;
@@ -1152,9 +1154,9 @@ async function kvCalc(){const jm=$('#kv_msg'),go=$('#kv_go'),out=$('#kv_res');go
   const PS=new Map();for(const r of res){let g=PS.get(r.paket);if(!g)PS.set(r.paket,g={zg:r.zg,rit:r.rit,car:new Set(),jad:new Set(),t:new Set(),it:new Set(),c:0});g.car.add(r.car);g.jad.add(r.jad);g.t.add(r.t);g.it.add(r.pk);g.c+=r.ctn}
   const PL_=[...PS].sort((a,b)=>a[0].localeCompare(b[0],'id',{numeric:true}));
   kvUrls=[u2,u3];
-  const pt=l=>'<table class="kvt kvp"><tr class="th"><td>Paket</td><td>CAR</td><td>Toko</td><td>Item</td><td>CTN</td></tr>'+l.map(([k,g])=>'<tr><td>'+esc(k)+'</td><td>'+esc([...g.car].filter(Boolean).sort().join('/'))+'</td><td>'+nf(g.t.size)+'</td><td>'+nf(g.it.size)+'</td><td>'+nf(g.c)+'</td></tr>').join('')+'</table>',
+  const pt=l=>'<table class="kvt kvp"><tr class="th"><td>Paket</td><td>CAR</td><td>Toko</td><td>Item</td><td>CTN</td></tr>'+l.map(([k,g])=>'<tr><td>'+esc(k)+'</td><td>'+esc([...g.car].filter(Boolean).sort().join('/'))+'</td><td>'+nf(g.t.size)+'</td><td>'+nf(g.it.size)+'</td><td>'+nf(g.c,2)+'</td></tr>').join('')+'</table>',
    RT=[...new Set(PL_.map(([,g])=>g.rit||'-'))].sort((x,y)=>String(x).localeCompare(String(y),'id',{numeric:true})),
-   pg=RT.map(rt=>{const l=PL_.filter(([,g])=>(g.rit||'-')===rt),c=l.reduce((a,[,g])=>a+g.c,0);return'<div><div class="kvh">'+esc(kvRl(rt))+' <span>'+nf(l.length)+' paket · '+nf(c)+' ctn</span></div>'+pt(l)+'</div>'}).join(''),
+   pg=RT.map(rt=>{const l=PL_.filter(([,g])=>(g.rit||'-')===rt),c=l.reduce((a,[,g])=>a+g.c,0);return'<div><div class="kvh">'+esc(kvRl(rt))+' <span>'+nf(l.length)+' paket · '+nf(c,2)+' ctn</span></div>'+pt(l)+'</div>'}).join(''),
    IR=['*'].map(rt=>{const m=new Map();for(const r of res){let g=m.get(r.pk);if(!g)m.set(r.pk,g={p:r.p,desc:r.desc,pola:r.p1,q:0,c:0,rp:0});g.q+=r.q;g.c+=r.ctn;g.rp+=r.rp}
     const l=[...m.values()].sort((x,y)=>(x.pola==='BASIC'?0:1)-(y.pola==='BASIC'?0:1)||String(x.p).localeCompare(String(y.p),'id',{numeric:true})),c=l.reduce((s,x)=>s+x.c,0);
     return'<div class="kvh" style="margin-top:12px">Total <span>'+nf(l.length)+' item \u00b7 '+nf(c)+' ctn</span></div><div class="kvit"><table class="kvt kvi2"><tr class="th"><td>PRDCD</td><td>DESC</td><td>Pola1</td><td>QTY</td><td>CTN</td><td>RP</td></tr>'
@@ -1218,7 +1220,7 @@ async function boot(){const ld=$('#ld');
  catch(e){ld.className='on er';$('#ldt').textContent='Gagal membaca database';$('#ldm').className='m e';$('#ldm').textContent=(e&&e.message)||'Koneksi gagal.';$('#ldr').disabled=false}}
 $('#ldr').onclick=boot;boot();
 // versi aplikasi: sama dengan VER di sw.js (header, footer, dan cache service worker)
-const APP_VER='1.6.3';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
+const APP_VER='1.6.5';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
 {const hv=document.getElementById('hv'),C=['#ff4343','#ffcc00','#ffffff'];let k=0;hv.style.color=C[0];setInterval(()=>{k=(k+1)%3;hv.style.color=C[k]},1000)}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
