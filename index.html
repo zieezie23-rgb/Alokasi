@@ -90,7 +90,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 .kvdd{position:relative;display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px;text-align:center;min-width:0;line-height:1.25}.c.isi .kvdd>button{width:100%;height:36px;padding:0 8px;font-size:13px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kvdd .pp{position:fixed;top:0;left:0;width:max-content;z-index:60;margin:0;background:var(--pn);border:1px solid var(--line);border-radius:6px;padding:4px 8px;box-shadow:0 6px 18px rgba(0,0,0,.45);text-align:left}.kvdd .pp[hidden]{display:none}.c.isi.kvi .kvdd .pp label.ck{height:34px}
 .kvh0 input.sm{width:38px;height:26px;padding:0 4px;text-align:center;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;background:var(--pn2);color:var(--ink)}
 </style></head><body><div id="ld" class="on" role="status" aria-live="polite"><div class="sp"></div><div class="t" id="ldt">Membaca database...</div><div class="m" id="ldm">Menghubungkan ke database...</div><button type="button" id="ldr">Sinkron ulang</button></div><main>
-<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.6.5</a></h1></div>
+<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.6.7</a></h1></div>
 <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" class="on" aria-selected="true">Rekap</button><button type="button" role="tab" id="t4" aria-selected="false">Trend Termin</button></div>
 <div id="pg1"><button type="button" class="po1" id="bm" style="margin-bottom:12px">Master</button><section class="p gen"><div id="sm"></div></section><div class="po2"><button type="button" class="po1" id="bd">Alokasi DPD</button><button type="button" class="po1" id="bk">Alokasi Kanvas</button></div></div>
 <div id="pop" hidden><div class="pb"><div class="ph"><b id="pt"></b><button type="button" id="pc" aria-label="Tutup">&#10005;</button></div>
@@ -148,12 +148,12 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 <b>Rute</b><span>Upload tiap alokasi (nama file memuat kata Rute): toko, ritase, CAR, dan kelompok paket (dipisah baris kosong)</span>
 <b>Sudah alokasi</b><span>GAB (12 karakter), PLU (8), atau TOKO (4). Yang ada di file ini tidak ikut dialokasi</span></div>
 <div class="m" id="kv_um" style="margin-top:8px;white-space:normal"></div><div id="kv_ul" style="margin-top:6px"></div></section>
-<section class="p gen"><div class="kvh0"><div class="alt">Alokasi</div><div class="kck"><label class="ck" title="Pola 1 Terkait: tercentang = hanya item KET NATARU = NATARU, tidak = semua item Terkait ikut. Target = QTY_TGT"><input type="checkbox" id="kv_nat">Nataru</label><label class="ck" title="Hasil di bawah angka ini tidak ikut hitungan Kelipatan Minor (hanya dibulatkan turun ke 1 minor); mulai angka ini dibulatkan turun ke Kelipatan Minor"><input type="checkbox" id="kv_mq">&gt;=<input type="text" class="sm" id="kv_mv" inputmode="numeric" maxlength="2" value="10" aria-label="Batas ctn"></label><label class="ck" title="Daftar item RIT1 dan RIT2 dibuat sama"><input type="checkbox" id="kv_same">Item Sama</label><label class="ck" title="Rentang ctn per paket diperkecil: CAR A 90-110, CAR B 180-220, CAR C 190-230. Tidak tercentang: A 130-180, B 180-240, C 200-260"><input type="checkbox" id="kv_as">AMDK/SYRUP</label></div></div><div class="c isi kvi">
-<label title="Batas minimal stock (ctn). Hanya berlaku untuk item Terkait, item Basic tidak dibatasi">Min stock (ctn)<input type="number" id="kv_ms" min="0" step="1" inputmode="numeric"></label>
-<label title="Batas qty per baris (toko x PLU) dalam kelipatan MINOR. Contoh: isian 5 dan minor 60 = batas 300 pcs. Hasil di atas batas dipotong ke batas, kosong = tanpa batas">Max (× minor)<input type="number" id="kv_mx" min="0" step="1" inputmode="numeric"></label>
+<section class="p gen"><div class="kvh0"><div class="alt">Alokasi</div><div class="kck"><label class="ck" title="Pola 1 Terkait: tercentang = hanya item KET NATARU = NATARU, tidak = semua item Terkait ikut. Target = QTY_TGT"><input type="checkbox" id="kv_nat">Nataru</label><label class="ck" title="Hasil di bawah angka ini tidak ikut hitungan Kelipatan CTN (tetap diikutkan sebagai ctn bulat); mulai angka ini dibulatkan turun ke Kelipatan CTN"><input type="checkbox" id="kv_mq">&gt;=<input type="text" class="sm" id="kv_mv" inputmode="numeric" maxlength="2" value="10" aria-label="Batas ctn"></label><label class="ck" title="Daftar item RIT1 dan RIT2 dibuat sama"><input type="checkbox" id="kv_same">Item Sama</label><label class="ck" title="Rentang ctn per paket diperkecil: CAR A 90-110, CAR B 180-220, CAR C 190-230. Tidak tercentang: A 130-180, B 180-240, C 200-260"><input type="checkbox" id="kv_as">AMDK/SYRUP</label></div></div><div class="c isi kvi">
+<label>Min stock (ctn)<input type="number" id="kv_ms" min="0" step="1" inputmode="numeric"></label>
+<label title="Batas qty per baris (toko x PLU). Hasil di atas batas dipotong ke batas, kosong = tanpa batas">Max Ctn<input type="number" id="kv_mx" min="0" step="1" inputmode="numeric"></label>
 <label>Max item<input type="number" id="kv_mi" min="0" step="1" inputmode="numeric"></label>
 <label>Max paket<input type="number" id="kv_mp" min="0" step="1" inputmode="numeric"></label>
-<label title="Qty dibulatkan turun ke kelipatan MINOR (pcs). Contoh: isian 5 dan minor 6 = kelipatan 30 pcs. Kosong = kelipatan 1 minor">Kelipatan Minor<input type="number" id="kv_kl" min="0" step="1" inputmode="numeric"></label>
+<label>Kelipatan CTN<input type="number" id="kv_kl" min="0" step="1" inputmode="numeric"></label>
 <label title="Maksimal item (PLU) berbeda untuk tiap kategori yang dipilih di sebelahnya. Berlaku di tiap paket dan tiap rit. Kosong = tanpa batas">Kategori<input type="number" id="kv_gp" min="0" step="1" inputmode="numeric"></label>
 <div class="kvdd" title="Pilih kategori yang dibatasi (boleh lebih dari satu)"><span>Pilihan kategori</span><button type="button" id="kv_gc_b">Semua</button><div class="pp" id="kv_gc_p" hidden></div></div>
 <div class="kvb"><button id="kv_go">Hitung alokasi</button><a class="dl" href="#" id="kv_dl" hidden>Unduh</a></div></div>
@@ -161,7 +161,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 </div>
 </div></div>
 <div id="pg4" hidden><section class="p gen"><div class="sg"><button type="button" class="g on" data-v="k">Kumulatif</button><button type="button" class="g" data-v="h">Per hari</button></div><div class="m" id="trn" style="margin:0 0 8px;white-space:normal"></div><div class="trw" id="trw"></div></section></div>
-<footer>Resep Rahasia Krabby Patty <span id="fv">v1.6.5</span> @2026 &bull; Zie Project</footer>
+<footer>Resep Rahasia Krabby Patty <span id="fv">v1.6.7</span> @2026 &bull; Zie Project</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.5/html2canvas.min.js"></script>
@@ -927,10 +927,9 @@ function kvBook(res,dt){
   ['xl/workbook.xml',HD+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="'+RT.slice(0,-1)+'"><sheets><sheet name="KEBUTUHAN" sheetId="1" r:id="rId1"/><sheet name="PAKET" sheetId="2" r:id="rId2"/><sheet name="RINGKASAN PAKET" sheetId="3" r:id="rId3"/><sheet name="Detail" sheetId="4" r:id="rId5"/></sheets></workbook>'],
   ['xl/_rels/workbook.xml.rels',HD+'<Relationships '+NS+'><Relationship Id="rId1" Type="'+RT+'worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+RT+'worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="'+RT+'worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="'+RT+'styles" Target="styles.xml"/><Relationship Id="rId5" Type="'+RT+'worksheet" Target="worksheets/sheet4.xml"/></Relationships>'],
   ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',S1],['xl/worksheets/sheet2.xml',S2],['xl/worksheets/sheet3.xml',S3],['xl/worksheets/sheet4.xml',S4]])}
-// qty alokasi (pcs) dibulatkan turun ke Kelipatan MINOR: kelipatan = isian x MINOR (isian kosong = 1 minor). Tanpa centang >=: semua qty, jadi di bawah kelipatan hasilnya 0 dan baris dibuang
-// mc (isian >=, dalam ctn): hasil di bawah mc ctn tidak ikut hitungan Kelipatan (hanya dibulatkan turun ke 1 minor, tidak dibuang). Mulai mc ke atas dibulatkan turun ke kelipatan
-const kvR=v=>Math.round(v*1e6)/1e6;
-const kvQm=(b,fr,mn,kl,mc)=>{b=Math.max(0,b);let q=Math.floor(b/mn+1e-9)*mn;if(kl>1&&(!mc||q/fr>=mc-1e-9)){const u=kl*mn;q=Math.floor(b/u+1e-9)*u}return q};
+const kvR=v=>Math.round(v*1e6)/1e6,kvG=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+// qty alokasi (pcs) = rounddown(sisa / minor) x minor; Max Ctn memotong sisa lebih dulu; Kelipatan CTN (bila diisi) menyaring lagi ke kelipatan ctn (digabung dengan minor), centang >= : di bawah angka itu tidak ikut kelipatan
+const kvQm=(b,fr,mn,kl,mc)=>{b=Math.max(0,b);let q=Math.floor(b/mn+1e-9)*mn;if(kl>1&&(!mc||q/fr>=mc-1e-9)){let u=kl*fr;if(Number.isInteger(u)&&Number.isInteger(mn))u=u/kvG(u,mn)*mn;q=Math.floor(q/u+1e-9)*u}return q};
 // ---- paket per kelompok RUTE: maks 8 toko; CAR A 130-180 (hanya dengan A), CAR B 180-240 (boleh campur B dan C) [dengan centang AMDK/SYRUP: A 90-110, B 180-220, C 190-230; lihat kvLo/kvHi], CAR C 200-260 (hanya dengan C); satu kelompok (ritase boleh campur, paket campur jadi rit terbesar); bila lebih dari batas dibagi serata mungkin
 const KV_TOL=0.97;let KV_MIN=180,KV_MAX=240;const KV_TK=8;let KV_CONC=false;
 let KV_AS=false;const kvFk=r=>(r.carA?'\u0004':'')+'\u0005'+r.kel,kvA=k=>String(k).includes('\u0004'),kvLo=A=>KV_AS?(A===true?90:A==='C'?190:180):(A===true?130:A==='C'?200:180),kvDf=A=>kvLo(A),kvHi=A=>KV_AS?(A===true?110:A==='C'?230:220):(A===true?180:A==='C'?260:240);// mode paket: true = CAR A (130-180), false = CAR B / campur B+C (180-240), 'C' = hanya CAR C (200-260); bila KV_AS (centang AMDK/SYRUP): A 90-110, B 180-220, C 190-230
@@ -1089,9 +1088,9 @@ async function kvCalc(){const jm=$('#kv_msg'),go=$('#kv_go'),out=$('#kv_res');go
    lolos++;
    const mn=NUM(M[6]),fr=NUM(M[3]),ac=NUM(M[4]),n=P.get(gab)||[0,0],AB=n[0],AI=n[1]-AB,target=Q,npx=AB+AI,sisa=p1==='basic'?target-npx:Math.max(0,target-npx);
    if(!(mn>0)||!(fr>0))continue;
-   if(mst!=null&&p1==='terkait'&&!(stock/fr>=mst))continue;
-   const cs=d(sisa,fr),q=kvQm(mxc!=null?Math.min(sisa,mxc*mn):sisa,fr,mn,kl,mc);if(q<=0)continue;
-   const T=T0.get(t)||[],R=RK.get(tu)||{};rows.push({al:z(M[2]),am:z(T[1]),kota:z(T[3])||R.kota||'',t,nt:z(T[0])||R.nm||'',rit:R.rit||'',rit0:R.rit||'',car:R.car||'',jad:R.jad||'',zg:'K'+String(R.kel||0).padStart(2,'0'),kel:R.kel||0,carA:String(R.car||'').trim().toUpperCase()==='A',zn_:R.zn||'',gr_:R.gr||'',kec:R.kec||'',gab,p,pk,desc:z(M[0]),zn,kt:z(I[3]),fr,mn,ac,stock,cap:p1==='terkait'?Math.floor(stock*.9+1e-9):stock,tg:target,npb:npx,p1:p1.toUpperCase(),sisa,cs,q,un:(kl>1?kl:1)*mn,ctn:kvR(d(q,fr)),rp:q*ac})}
+   if(mst!=null&&!(stock/fr>=mst))continue;
+   const cs=d(sisa,fr),q=kvQm(mxc!=null?Math.min(sisa,mxc*fr):sisa,fr,mn,kl,mc);if(q<=0)continue;
+   const T=T0.get(t)||[],R=RK.get(tu)||{};rows.push({al:z(M[2]),am:z(T[1]),kota:z(T[3])||R.kota||'',t,nt:z(T[0])||R.nm||'',rit:R.rit||'',rit0:R.rit||'',car:R.car||'',jad:R.jad||'',zg:'K'+String(R.kel||0).padStart(2,'0'),kel:R.kel||0,carA:String(R.car||'').trim().toUpperCase()==='A',zn_:R.zn||'',gr_:R.gr||'',kec:R.kec||'',gab,p,pk,desc:z(M[0]),zn,kt:z(I[3]),fr,mn,ac,stock,cap:p1==='terkait'?Math.floor(stock*.9+1e-9):stock,tg:target,npb:npx,p1:p1.toUpperCase(),sisa,cs,q,un:mn,ctn:kvR(d(q,fr)),rp:q*ac})}
   // Max item berlaku per RIT: item dipilih bertahap (Basic dulu, baru Terkait) yang paling menambah jumlah paket per kelompok
   // (aturan paket: kvPack). Item yang tidak membantu terbentuknya paket tidak memakai slot; urutan ukuran qty hanya pemecah seri.
   let res=rows;
@@ -1220,7 +1219,7 @@ async function boot(){const ld=$('#ld');
  catch(e){ld.className='on er';$('#ldt').textContent='Gagal membaca database';$('#ldm').className='m e';$('#ldm').textContent=(e&&e.message)||'Koneksi gagal.';$('#ldr').disabled=false}}
 $('#ldr').onclick=boot;boot();
 // versi aplikasi: sama dengan VER di sw.js (header, footer, dan cache service worker)
-const APP_VER='1.6.5';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
+const APP_VER='1.6.7';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
 {const hv=document.getElementById('hv'),C=['#ff4343','#ffcc00','#ffffff'];let k=0;hv.style.color=C[0];setInterval(()=>{k=(k+1)%3;hv.style.color=C[k]},1000)}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
