@@ -90,7 +90,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 .kvdd{position:relative;display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px;text-align:center;min-width:0;line-height:1.25}.c.isi .kvdd>button{width:100%;height:36px;padding:0 8px;font-size:13px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kvdd .pp{position:fixed;top:0;left:0;width:max-content;z-index:60;margin:0;background:var(--pn);border:1px solid var(--line);border-radius:6px;padding:4px 8px;box-shadow:0 6px 18px rgba(0,0,0,.45);text-align:left}.kvdd .pp[hidden]{display:none}.c.isi.kvi .kvdd .pp label.ck{height:34px}
 .kvh0 input.sm{width:38px;height:26px;padding:0 4px;text-align:center;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;background:var(--pn2);color:var(--ink)}
 </style></head><body><div id="ld" class="on" role="status" aria-live="polite"><div class="sp"></div><div class="t" id="ldt">Membaca database...</div><div class="m" id="ldm">Menghubungkan ke database...</div><button type="button" id="ldr">Sinkron ulang</button></div><main>
-<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.6.7</a></h1></div>
+<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.6.8</a></h1></div>
 <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" class="on" aria-selected="true">Rekap</button><button type="button" role="tab" id="t4" aria-selected="false">Trend Termin</button></div>
 <div id="pg1"><button type="button" class="po1" id="bm" style="margin-bottom:12px">Master</button><section class="p gen"><div id="sm"></div></section><div class="po2"><button type="button" class="po1" id="bd">Alokasi DPD</button><button type="button" class="po1" id="bk">Alokasi Kanvas</button></div></div>
 <div id="pop" hidden><div class="pb"><div class="ph"><b id="pt"></b><button type="button" id="pc" aria-label="Tutup">&#10005;</button></div>
@@ -161,7 +161,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 </div>
 </div></div>
 <div id="pg4" hidden><section class="p gen"><div class="sg"><button type="button" class="g on" data-v="k">Kumulatif</button><button type="button" class="g" data-v="h">Per hari</button></div><div class="m" id="trn" style="margin:0 0 8px;white-space:normal"></div><div class="trw" id="trw"></div></section></div>
-<footer>Resep Rahasia Krabby Patty <span id="fv">v1.6.7</span> @2026 &bull; Zie Project</footer>
+<footer>Resep Rahasia Krabby Patty <span id="fv">v1.6.8</span> @2026 &bull; Zie Project</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.5/html2canvas.min.js"></script>
@@ -862,38 +862,41 @@ function kvBook(res,dt){
   cf=(r,c,f,v,st)=>'<c r="'+CL(c)+r+'" s="'+st+'"><f>'+f+'</f><v>'+(+(+v).toFixed(4))+'</v></c>',
   srt=(a,b)=>String(a).localeCompare(String(b),'id',{numeric:true}),
   MB=['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'],
-  WS=(rows,cols,mg,land,ex)=>'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'
+  WS=(rows,cols,mg,land,ex,post)=>'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'
    +cols.map(([a,b,w])=>'<col min="'+a+'" max="'+b+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows+'</sheetData>'+(mg.length?'<mergeCells count="'+mg.length+'">'+mg.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>':'')+(ex||'')
-   +'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="'+(land?'landscape':'portrait')+'" fitToWidth="1" fitToHeight="0"/></worksheet>';
+   +'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="'+(land?'landscape':'portrait')+'" fitToWidth="1" fitToHeight="0"/>'+(post||'')+'</worksheet>';
  // --- sheet 1: KEBUTUHAN (per RIT; satu baris per PRDCD di tiap rit)
  const RG=new Map();for(const r of res){const rt=String(r.rit||'');let m=RG.get(rt);if(!m)RG.set(rt,m=new Map());const k=String(r.p);let g=m.get(k);if(!g)m.set(k,g={p:k,desc:r.desc,pola:r.p1,al:r.al,q:0,c:0,rp:0});g.q+=r.q;g.c+=r.ctn;g.rp+=r.rp}
- let R1='',r=5,tq=0,tc=0,tr=0;const m1=[],RL=[...RG.keys()].sort(srt);
- R1+=rw(2,cs(2,1,'KEBUTUHAN ALOKASI KANVAS '+(d1=>String(d1.getDate()).padStart(2,'0')+' '+MB[d1.getMonth()]+' '+d1.getFullYear())(new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)),1),24)+rw(3,'',3);
+ const TT='KEBUTUHAN ALOKASI KANVAS '+(d1=>String(d1.getDate()).padStart(2,'0')+' '+MB[d1.getMonth()]+' '+d1.getFullYear())(new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)),H1=36,HD1=['PRDCD','DESC2','POLA1','ALAMAT','QTY','CTN','RP'],
+  rowG=(r,g)=>rw(r,cs(r,1,g.p,22)+cs(r,2,g.desc,23)+cs(r,3,g.pola,23)+cs(r,4,g.al,23)+cn(r,5,g.q,24)+cn(r,6,g.c,24)+cn(r,7,g.rp,24),H1),
+  rowT=(r,lb,q,c,p)=>rw(r,cs(r,1,lb,25)+ce(r,2,26)+ce(r,3,26)+ce(r,4,26)+cn(r,5,q,27)+cn(r,6,c,27)+cn(r,7,p,27),H1),
+  head=(r,lb)=>rw(r,cs(r,1,TT,19),H1)+rw(r+1,cs(r+1,1,lb,20),H1)+rw(r+2,HD1.map((h,i)=>cs(r+2,i+1,h,21)).join(''),H1);
+ // tiap blok (RIT dan TOTAL gabungan): judul tepat di atas label, lalu header, isi, total; baris kosong penyekat tinggi 5
+ let R1=rw(1,'',5),r=2,tq=0,tc=0,tr=0;const m1=[],RL=[...RG.keys()].sort(srt);
  for(const rt of RL){const L1=[...RG.get(rt).values()].sort((a,b)=>srt(a.p,b.p));let q=0,c=0,p=0;
-  R1+=rw(r,cs(r,1,kvRl(rt),18),24);r++;
-  R1+=rw(r,['PRDCD','DESC2','POLA1','ALAMAT','QTY','CTN','RP'].map((h,i)=>cs(r,i+1,h,2)).join(''),24);r++;
-  for(const g of L1){q+=g.q;c+=g.c;p+=g.rp;R1+=rw(r,cs(r,1,g.p,3)+cs(r,2,g.desc,4)+cs(r,3,g.pola,4)+cs(r,4,g.al,4)+cn(r,5,g.q,5)+cn(r,6,g.c,5)+cn(r,7,g.rp,5),24);r++}
-  R1+=rw(r,cs(r,1,RL.length>1?'Total '+kvRl(rt):'Grand Total',7)+ce(r,2,8)+ce(r,3,8)+ce(r,4,8)+cn(r,5,q,6)+cn(r,6,c,6)+cn(r,7,p,6),24);m1.push('B'+r+':E'+r);r+=2;tq+=q;tc+=c;tr+=p}
+  R1+=head(r,kvRl(rt));r+=3;
+  for(const g of L1){q+=g.q;c+=g.c;p+=g.rp;R1+=rowG(r,g);r++}
+  R1+=rowT(r,RL.length>1?'Total '+kvRl(rt):'Grand Total',q,c,p);m1.push('B'+r+':E'+r);R1+=rw(r+1,'',5);r+=2;tq+=q;tc+=c;tr+=p}
  if(RL.length>1){// tabel total kebutuhan gabungan semua rit (satu baris per PRDCD)
   const AG=new Map();for(const m of RG.values())for(const g of m.values()){let a=AG.get(g.p);if(!a)AG.set(g.p,a={p:g.p,desc:g.desc,pola:g.pola,al:g.al,q:0,c:0,rp:0});a.q+=g.q;a.c+=g.c;a.rp+=g.rp}
-  R1+=rw(r,cs(r,1,'TOTAL '+RL.map(x=>kvRl(x)).join(' + '),18),24);r++;
-  R1+=rw(r,['PRDCD','DESC2','POLA1','ALAMAT','QTY','CTN','RP'].map((h,i)=>cs(r,i+1,h,2)).join(''),24);r++;
-  for(const g of[...AG.values()].sort((a,b)=>srt(a.p,b.p))){R1+=rw(r,cs(r,1,g.p,3)+cs(r,2,g.desc,4)+cs(r,3,g.pola,4)+cs(r,4,g.al,4)+cn(r,5,g.q,5)+cn(r,6,g.c,5)+cn(r,7,g.rp,5),24);r++}
-  R1+=rw(r,cs(r,1,'Grand Total',7)+ce(r,2,8)+ce(r,3,8)+ce(r,4,8)+cn(r,5,tq,6)+cn(r,6,tc,6)+cn(r,7,tr,6),24);m1.push('B'+r+':E'+r)}
- const S1=WS(R1,[[2,2,12.14],[3,3,56.57],[4,4,9.14],[5,5,11.71],[6,6,11.86],[7,7,9.14],[8,8,15.71]],m1,false);
+  R1+=head(r,'TOTAL '+RL.map(x=>kvRl(x)).join(' + '));r+=3;
+  for(const g of[...AG.values()].sort((a,b)=>srt(a.p,b.p))){R1+=rowG(r,g);r++}
+  R1+=rowT(r,'Grand Total',tq,tc,tr);m1.push('B'+r+':E'+r);R1+=rw(r+1,'',5)}
+ const S1=WS(R1,[[1,1,5],[2,2,27],[3,3,124],[4,4,20],[5,5,26],[6,6,26],[7,7,20],[8,8,35],[9,9,5]],m1,true);
  // --- sheet 2: PAKET (satu blok per paket: item x toko, isi = ctn alokasi)
  const PK=new Map();for(const r of res){let g=PK.get(r.paket);if(!g)PK.set(r.paket,g={n:r.paket,rit:r.rit,t:new Set(),it:new Map()});g.t.add(r.t);const k=String(r.p);let i=g.it.get(k);if(!i)g.it.set(k,i={p:k,desc:r.desc,al:r.al,fr:r.fr,c:new Map()});i.c.set(r.t,(i.c.get(r.t)||0)+r.ctn)}
- let R2='',y=1;const mg=[],PTc=new Map(),PA=new Map();
+ let R2='',y=1;const mg=[],PTc=new Map(),PA=new Map(),BRK=[],O=1,NTM=Math.max(1,...[...PK.values()].map(g=>g.t.size));// O: kolom A dikosongkan (lebar 5), tabel mulai kolom B
  for(const g of [...PK.values()].sort((a,b)=>srt(a.n,b.n))){
-  const T=[...g.t].sort(),nt=T.length,tcI=5+nt,no=+(String(g.n).match(/\d+/)||[0])[0]||g.n;
-  R2+=rw(y,cs(y,0,'PAKET',9)+cn(y,1,no,9)+ce(y,8,10)+cs(y,9,'No pick : ',11)+ce(y,10,12)+ce(y,11,12)+ce(y,12,12),42)+rw(y+1,'',5.1);y+=2;
-  R2+=rw(y,['PRDCD','DESC2','ALAMAT','FRAC','RIT'].concat(T,['Total']).map((h,i)=>cs(y,i,h,13)).join(''),42);y++;
+  const T=[...g.t].sort(),nt=T.length,tcI=5+O+nt,no=+(String(g.n).match(/\d+/)||[0])[0]||g.n;
+  R2+=rw(y,cs(y,O,'PAKET',28)+cn(y,O+1,no,28)+ce(y,O+8,29)+cs(y,O+9,'No pick : ',30)+ce(y,O+10,31)+ce(y,O+11,31)+ce(y,O+12,31),42)+rw(y+1,'',5.1);y+=2;
+  R2+=rw(y,['PRDCD','DESC2','ALAMAT','FRAC','RIT'].concat(T,['Total']).map((h,i)=>cs(y,i+O,h,32)).join(''),42);y++;
   const cT=new Array(nt).fill(0),y0=y;let gt=0;
-  for(const i of [...g.it.values()].sort((a,b)=>srt(a.p,b.p))){let s=0,cells=cs(y,0,i.p,14)+cs(y,1,i.desc,15)+cs(y,2,i.al,15)+cn(y,3,i.fr,14)+cs(y,4,kvRl(g.rit),14);
-   T.forEach((t,k)=>{PA.set(g.n+'\u0001'+i.p+'\u0001'+t,CL(5+k)+y);const v=i.c.get(t);if(v){cells+=cn(y,5+k,v,14);s+=v;cT[k]+=v}else cells+=ce(y,5+k,14)});
-   gt+=s;R2+=rw(y,cells+cf(y,tcI,'SUM('+CL(5)+y+':'+CL(4+nt)+y+')',s,16),42);y++}
-  R2+=rw(y,cs(y,0,'Total',16)+ce(y,1,17)+ce(y,2,17)+ce(y,3,17)+ce(y,4,17)+cT.map((v,k)=>cf(y,5+k,'SUM('+CL(5+k)+y0+':'+CL(5+k)+(y-1)+')',v,16)).join('')+cf(y,tcI,'SUM('+CL(tcI)+y0+':'+CL(tcI)+(y-1)+')',gt,16),42);mg.push('A'+y+':E'+y);PTc.set(g.n,CL(tcI)+y);y+=2}
- const S2=WS(R2,[[1,1,11.86],[2,2,56.14],[3,3,13],[4,4,8.71],[5,14,9.14]],mg,true);
+  for(const i of [...g.it.values()].sort((a,b)=>srt(a.p,b.p))){let s=0,cells=cs(y,O,i.p,33)+cs(y,O+1,i.desc,34)+cs(y,O+2,i.al,34)+cn(y,O+3,i.fr,33)+cs(y,O+4,kvRl(g.rit),33);
+   T.forEach((t,k)=>{PA.set(g.n+'\u0001'+i.p+'\u0001'+t,CL(5+O+k)+y);const v=i.c.get(t);if(v){cells+=cn(y,5+O+k,v,33);s+=v;cT[k]+=v}else cells+=ce(y,5+O+k,33)});
+   gt+=s;R2+=rw(y,cells+cf(y,tcI,'SUM('+CL(5+O)+y+':'+CL(4+O+nt)+y+')',s,32),42);y++}
+  R2+=rw(y,cs(y,O,'Total',32)+ce(y,O+1,34)+ce(y,O+2,34)+ce(y,O+3,34)+ce(y,O+4,34)+cT.map((v,k)=>cf(y,5+O+k,'SUM('+CL(5+O+k)+y0+':'+CL(5+O+k)+(y-1)+')',v,32)).join('')+cf(y,tcI,'SUM('+CL(tcI)+y0+':'+CL(tcI)+(y-1)+')',gt,32),42);mg.push(CL(O)+y+':'+CL(O+4)+y);PTc.set(g.n,CL(tcI)+y);y+=2;BRK.push(y-1)}
+ BRK.pop();// page break di antara paket (sebelum tiap paket kecuali yang pertama)
+ const W2=Math.max(7+NTM,14),S2=WS(R2,[[1,1,5],[2,2,16],[3,3,75],[4,4,17],[5,6,12],[7,W2,12.5],[W2+1,W2+1,5]],mg,true,'',BRK.length?'<rowBreaks count="'+BRK.length+'" manualBreakCount="'+BRK.length+'">'+BRK.map(b=>'<brk id="'+b+'" max="16383" man="1"/>').join('')+'</rowBreaks>':'');
  // --- sheet 3: RINGKASAN PAKET (satu baris per paket)
  const PS3=new Map();for(const r of res){let g=PS3.get(r.paket);if(!g)PS3.set(r.paket,g={zg:r.zg,rit:r.rit,car:new Set(),jad:new Set(),t:new Set(),it:new Set(),c:0});g.car.add(r.car);g.jad.add(r.jad);g.t.add(r.t);g.it.add(r.pk);g.c+=r.ctn}
  // tabel kiri: Paket, No pick (dikosongkan), Total Ctn, Real Paket (rumus ke total paket di sheet PAKET; sel berwarna bila beda dari Total Ctn) + baris Total. Tabel kanan (terpisah): Paket dan Toko, satu toko per baris
@@ -915,10 +918,13 @@ function kvBook(res,dt){
  const S4=WS(R4,[[1,3,11],[4,4,28],[5,7,10],[8,8,11],[9,9,42],[10,25,12]],[],true,'<conditionalFormatting sqref="Y2:Y'+Math.max(2,y4-1)+'"><cfRule type="expression" dxfId="0" priority="1"><formula>Y2&lt;&gt;""</formula></cfRule></conditionalFormatting>').replace('<sheetView workbookViewId="0"/>','<sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView>');
  const xf=(n,f,fl,bd,al)=>'<xf numFmtId="'+n+'" fontId="'+f+'" fillId="'+fl+'" borderId="'+bd+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment '+al+'/></xf>',
   V='vertical="center"',CC='horizontal="center" '+V,
-  styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="165" formatCode="_ * #,##0_ ;_ * \\-#,##0_ ;_ * &quot;-&quot;??_ ;_ @_ "/></numFmts><fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="18"/><name val="Calibri"/></font><font><sz val="12"/><name val="Calibri"/></font><font><b/><sz val="12"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="19">'
+  styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="165" formatCode="_ * #,##0_ ;_ * \\-#,##0_ ;_ * &quot;-&quot;??_ ;_ @_ "/></numFmts><fonts count="13"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="18"/><name val="Calibri"/></font><font><sz val="12"/><name val="Calibri"/></font><font><b/><sz val="12"/><name val="Calibri"/></font><font><b/><sz val="36"/><name val="Calibri"/></font><font><b/><sz val="28"/><name val="Calibri"/></font><font><b/><sz val="24"/><name val="Calibri"/></font><font><sz val="24"/><name val="Calibri"/></font><font><b/><sz val="22"/><name val="Calibri"/></font><font><b/><sz val="22"/><color rgb="FFFF0000"/><name val="Calibri"/></font><font><b/><sz val="16"/><name val="Calibri"/></font><font><sz val="16"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="35">'
    +xf(0,0,0,0,'')+xf(0,2,0,0,'horizontal="left" '+V)+xf(0,1,0,1,CC)+xf(0,0,0,1,CC)+xf(0,0,0,1,V)+xf(165,0,0,1,V)+xf(165,1,0,1,V)+xf(0,1,0,1,CC)+xf(0,0,0,1,V)
    +xf(0,2,0,0,CC+' wrapText="1"')+xf(0,2,2,0,CC)+xf(0,2,2,0,'horizontal="right" '+V)+xf(0,2,2,0,'horizontal="centerContinuous" '+V)
    +xf(0,4,0,1,CC+' wrapText="1"')+xf(0,3,0,1,CC+' wrapText="1"')+xf(0,3,0,1,V)+xf(0,4,0,1,CC+' wrapText="1"')+xf(0,3,0,1,V)+xf(0,4,0,0,'horizontal="left" '+V)
+   +xf(0,5,0,0,'horizontal="left" '+V)+xf(0,6,0,0,'horizontal="left" '+V)+xf(0,7,0,1,CC)+xf(0,8,0,1,CC)+xf(0,8,0,1,V)+xf(165,8,0,1,V)+xf(0,7,0,1,CC)+xf(0,7,0,1,V)+xf(165,7,0,1,V)
+   +xf(0,9,0,0,CC+' wrapText="1"')+xf(0,10,2,0,CC)+xf(0,10,2,0,'horizontal="right" '+V)+xf(0,10,2,0,'horizontal="centerContinuous" '+V)
+   +xf(0,11,0,1,CC+' wrapText="1"')+xf(0,12,0,1,CC+' wrapText="1"')+xf(0,12,0,1,V)
    +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="1"><dxf><font><b/><color rgb="FF9C0006"/></font><fill><patternFill><bgColor rgb="FFFFC7CE"/></patternFill></fill></dxf></dxfs></styleSheet>',
   NS='xmlns="http://schemas.openxmlformats.org/package/2006/relationships"',HD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships/',WT='application/vnd.openxmlformats-officedocument.spreadsheetml.';
  return zipStore([
@@ -1219,7 +1225,7 @@ async function boot(){const ld=$('#ld');
  catch(e){ld.className='on er';$('#ldt').textContent='Gagal membaca database';$('#ldm').className='m e';$('#ldm').textContent=(e&&e.message)||'Koneksi gagal.';$('#ldr').disabled=false}}
 $('#ldr').onclick=boot;boot();
 // versi aplikasi: sama dengan VER di sw.js (header, footer, dan cache service worker)
-const APP_VER='1.6.7';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
+const APP_VER='1.6.8';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
 {const hv=document.getElementById('hv'),C=['#ff4343','#ffcc00','#ffffff'];let k=0;hv.style.color=C[0];setInterval(()=>{k=(k+1)%3;hv.style.color=C[k]},1000)}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
