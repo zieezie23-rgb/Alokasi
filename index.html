@@ -90,7 +90,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 .kvdd{position:relative;display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px;text-align:center;min-width:0;line-height:1.25}.c.isi .kvdd>button{width:100%;height:36px;padding:0 8px;font-size:13px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kvdd .pp{position:fixed;top:0;left:0;width:max-content;z-index:60;margin:0;background:var(--pn);border:1px solid var(--line);border-radius:6px;padding:4px 8px;box-shadow:0 6px 18px rgba(0,0,0,.45);text-align:left}.kvdd .pp[hidden]{display:none}.c.isi.kvi .kvdd .pp label.ck{height:34px}
 .kvh0 input.sm{width:38px;height:26px;padding:0 4px;text-align:center;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;background:var(--pn2);color:var(--ink)}
 </style></head><body><div id="ld" class="on" role="status" aria-live="polite"><div class="sp"></div><div class="t" id="ldt">Membaca database...</div><div class="m" id="ldm">Menghubungkan ke database...</div><button type="button" id="ldr">Sinkron ulang</button></div><main>
-<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.7.0</a></h1></div>
+<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.7.2</a></h1></div>
 <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" class="on" aria-selected="true">Rekap</button><button type="button" role="tab" id="t4" aria-selected="false">Trend Termin</button></div>
 <div id="pg1"><button type="button" class="po1" id="bm" style="margin-bottom:12px">Master</button><section class="p gen"><div id="sm"></div></section><div class="po2"><button type="button" class="po1" id="bd">Alokasi DPD</button><button type="button" class="po1" id="bk">Alokasi Kanvas</button></div></div>
 <div id="pop" hidden><div class="pb"><div class="ph"><b id="pt"></b><button type="button" id="pc" aria-label="Tutup">&#10005;</button></div>
@@ -99,6 +99,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 <div class="c t k">
 <div class="bg"><button class="g" type="button" id="hb" aria-expanded="false" aria-controls="hp" title="Format file yang diupload" style="font-weight:600">?</button><label class="bt" id="ulb">Upload file<input type="file" hidden multiple accept=".xlsx,.xlsm,.csv" id="fa"></label></div>
 <label class="md">Mode NPB<select id="md"><option value="tambah">Tambahkan</option><option value="ganti">Ganti semua</option></select></label>
+<label class="md">Mode POMGG<select id="mq"><option value="default">Default</option><option value="ganti">Ganti Semua</option></select></label>
 <button class="dg" type="button" id="rs" style="margin-left:auto">Reset database</button></div>
 <div id="src" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)"></div>
 <div id="hp" class="hp" hidden>
@@ -161,7 +162,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 </div>
 </div></div>
 <div id="pg4" hidden><section class="p gen"><div class="sg"><button type="button" class="g on" data-v="k">Kumulatif</button><button type="button" class="g" data-v="h">Per hari</button></div><div class="m" id="trn" style="margin:0 0 8px;white-space:normal"></div><div class="trw" id="trw"></div></section></div>
-<footer>Resep Rahasia Krabby Patty <span id="fv">v1.7.0</span> @2026 &bull; Zie Project</footer>
+<footer>Resep Rahasia Krabby Patty <span id="fv">v1.7.2</span> @2026 &bull; Zie Project</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.5/html2canvas.min.js"></script>
@@ -175,7 +176,7 @@ const FT_KURANG=false;
 const COLS=["KODE_DC","AM","TOKO","NAMA_TOKO","KECAMATAN","KABUPATEN","GAB","PRDCD","DESC2","POLA1","POLA2","KET_NATARU","ZONA","ALAMAT","FRAC","MINOR","ACOST","PTAG","TGT_AWAL","TGT_TAMBAH","QTY_TGT","QTY_NPB","FT_HO","QTY_SISA","PERSEN"];
 // data Target format lama (QTY_NAT/QTY_SEA) hanya 4 kolom; format baru 5 kolom [toko, prdcd, awal, tambah, qty_tgt]
 const tgOld=m=>{for(const v of m.values())return v.length<5;return false},TGOLD='Data Target masih format lama (QTY_NAT/QTY_SEA). Reset database lalu upload Target baru (TOKO, PRDCD, TGT_AWAL, TGT_TAMBAH, QTY_TGT).';
-const SRC={master:['Master','Diganti seluruhnya'],toko:['Toko','Diganti seluruhnya'],item:['Item','Diganti seluruhnya'],target:['Target','GAB ada diperbarui, GAB baru ditambahkan'],ftho:['FT_HO','Diganti seluruhnya'],npb:['NPB','Ditambahkan setiap upload'],pomgg:['POMGG','Yang berubah diperbarui, yang baru ditambahkan']};
+const SRC={master:['Master','Diganti seluruhnya'],toko:['Toko','Diganti seluruhnya'],item:['Item','Diganti seluruhnya'],target:['Target','GAB ada diperbarui, GAB baru ditambahkan'],ftho:['FT_HO','Diganti seluruhnya'],npb:['NPB','Ditambahkan setiap upload'],pomgg:['POMGG','Sesuai Mode POMGG (Default: yang berubah diperbarui, yang baru ditambahkan; Ganti Semua: tanggal yang ada di file baru ditimpa)']};
 // ---- IndexedDB
 const idb=new Promise((ok,no)=>{const q=indexedDB.open('rekap',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const tx=async(m,f)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction('s',m);const r=f(t.objectStore('s'));t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error)})};
@@ -288,7 +289,7 @@ async function upload(k,f,mode){
  }else if(k==='pomgg'){const tg=await get('target');
   if(!tg||!tg.size)throw Error('Data Target masih kosong. Upload Target dulu (POMGG hanya menyimpan PLU yang ada di Target).');
   if(cl&&!(await caps()).pomgg)throw Error('Code.gs belum diperbarui. Tempel Code.gs terbaru lalu deploy versi baru.');
-  const[c,dt]=hdr(r,POH),U=x=>K(x).toUpperCase(),mm=pluMap(tg),par=new Set(),rows=[];let tot=0,nt=0;
+  const[c,dt]=hdr(r,POH),U=x=>K(x).toUpperCase(),mm=pluMap(tg),im0=(await get('item'))||new Map(),isBasic=prd=>{const p=pluOf(K(prd),mm);return p!==undefined&&String(z((im0.get(p)||[])[1])).trim().toLowerCase()==='basic'},par=new Set(),rows=[];let tot=0,nt=0;
   // FILTER 1: PLU (PRDCD) harus ada di Target. Baris yang tidak lolos langsung dibuang; filter lain hanya diterapkan pada baris yang lolos.
   const cand=[];for(const x of dt){const d=K(x[c.DOCNO]);if(!d||d==='DOCNO')continue;tot++;if(pluOf(K(x[c.PRDCD]),mm)===undefined){nt++;continue}cand.push(x)}
   // PO induk (dari baris ber-PLU Target saja) = NOPB diawali EV / HO, atau digit ke-2 DOCNO = V
@@ -297,7 +298,8 @@ async function upload(k,f,mode){
    const t=pdt(x[c.PO_DATE]);if(!t||t[0]*10000+t[1]*100+t[2]<POMIN)continue;
    const p=K(x[c.PRDCD]);
    const n=U(x[c.NOPB]),rv=U(x[c.NO_PO_REVISI]);
-   if(!(n.startsWith('EV')||n.startsWith('HO')||d.toUpperCase()[1]==='V'||par.has(n)||par.has(rv)))continue;
+   // FILTER jenis PO (EV/HO/V + revisinya) hanya untuk item selain Basic (Terkait); item Basic semua ikut selama PO_DATE >= POMIN
+   if(!isBasic(x[c.PRDCD])&&!(n.startsWith('EV')||n.startsWith('HO')||d.toUpperCase()[1]==='V'||par.has(n)||par.has(rv)))continue;
    const bd=K(x[c.BPB_DATE]),bq=K(x[c.BPB_QTY]);
    rows.push([K(x[c.RECID]),d,K(x[c.SUPCO]),p,NUM(x[c.QTY]),pfmt(t),bd===''?null:(pdt(bd)?pfmt(pdt(bd)):bd),bq===''?null:NUM(bq),K(x[c.NOPB]),K(x[c.NO_PO_REVISI])||null])}
   // Gabung dengan data tersimpan: kunci = DOCNO + PRDCD. Kunci yang ada di file diganti isinya, kunci baru ditambahkan, selebihnya dipertahankan
@@ -306,8 +308,13 @@ async function upload(k,f,mode){
    sig=a=>JSON.stringify(a.map(x=>JSON.stringify(x)).sort()),go=grp(old),gn=grp(rows);
   let nb=0,nu=0,ns=0;for(const[k,a]of gn){const b=go.get(k);if(!b)nb++;else if(sig(a)!==sig(b))nu++;else ns++}
   const od=old.filter(x=>pluOf(x[3],mm)===undefined).length,keep=old.filter(x=>!gn.has(KY(x))&&pluOf(x[3],mm)!==undefined),mg=[...keep,...rows];
+  let gtm='',gdel=0;
+  if(mode==='ganti'&&rows.length){// Ganti Semua: semua baris tersimpan dengan PO_DATE >= tanggal terkecil di file baru dihapus, lalu diganti isi file baru; tanggal di bawahnya dibiarkan
+   const dk2=a=>{const m=String(a||'').match(/^(\d+)\/(\d+)\/(\d+)$/);return m?+m[3]*10000+ +m[1]*100+ +m[2]:0};
+   let mn=Infinity;for(const x of rows){const k=dk2(x[5]);if(k&&k<mn)mn=k}
+   if(mn<Infinity){const lo=old.filter(x=>dk2(x[5])<mn&&pluOf(x[3],mm)!==undefined);gdel=old.length-lo.length;mg=[...lo,...rows];gtm=String(mn%100).padStart(2,'0')+'/'+String(Math.floor(mn/100)%100).padStart(2,'0')+'/'+Math.floor(mn/10000)}}
   if(cl)ver=(await push('pomgg','replace',mg,{file:f.name,time:tm},prog)).ver;
-  await put('pomgg',mg);msg=`POMGG digabung: ${fn(nb)} baru, ${fn(nu)} berubah, ${fn(ns)} tidak berubah (dari ${fn(tot)} baris file; ${fn(nt)} baris dibuang karena PLU tidak ada di Target${od?', '+fn(od)+' baris lama ikut dibuang karena PLU tidak ada di Target':''}). Total tersimpan ${fn(mg.length)} baris.`;
+  await put('pomgg',mg);msg=mode==='ganti'&&gtm?`POMGG diganti mulai ${gtm}: ${fn(gdel)} baris lama dihapus, ${fn(rows.length)} baris baru dari file (${fn(nt)} baris dibuang karena PLU tidak ada di Target). Tanggal sebelum ${gtm} dibiarkan. Total tersimpan ${fn(mg.length)} baris.`:`POMGG digabung: ${fn(nb)} baru, ${fn(nu)} berubah, ${fn(ns)} tidak berubah (dari ${fn(tot)} baris file; ${fn(nt)} baris dibuang karena PLU tidak ada di Target${od?', '+fn(od)+' baris lama ikut dibuang karena PLU tidak ada di Target':''}). Total tersimpan ${fn(mg.length)} baris.`;
  }else{const[c,dt]=hdr(r,['GAB']);const q=col(c,'QTY ALOK','QTY_ALOK','QTY'),ke=col(c,'KETER','KET');
   const h=await sha(buf);let o=(mode==='ganti'?null:await get('npb'))||{m:new Map(),f:[]};
   if(o.f.some(x=>x.h===h))throw Error('File ini sudah pernah diupload. Dibatalkan agar qty tidak terhitung dua kali. Pilih "Ganti semua" untuk mengulang dari awal.');
@@ -394,7 +401,7 @@ $('#fa').onchange=async e=>{const inp=e.target,fs=[...inp.files],um=$('#um');inp
  await runFiles(fs,$('#ul'),um,inp.parentNode,async(f,pre)=>{
   const k=await detect(f);if(!k)throw Error('jenis file tidak dikenali. Tambahkan kata Master / Toko / Item / Target / NPB pada nama file.');
   um.textContent=pre+'memproses '+SRC[k][0]+'. File besar bisa butuh 1-2 menit...';await tick();
-  return'['+SRC[k][0]+'] '+await upload(k,f,k==='npb'?$('#md').value:'')},draw)};
+  return'['+SRC[k][0]+'] '+await upload(k,f,k==='npb'?$('#md').value:k==='pomgg'?$('#mq').value:'')},draw)};
 // tombol buka Spreadsheet hasil rekap, diletakkan di sebelah tombol unduh
 function slink(u){let a=$('#sl');if(!a){a=document.createElement('a');a.id='sl';a.className='dl g';a.target='_blank';a.rel='noopener';a.textContent='Buka hasil rekap';let w=$('#res .ac');if(!w){w=document.createElement('div');w.className='ac';$('#res').prepend(w)}w.prepend(a)}a.href=u}
 // hasil 0 ditampilkan "-"
@@ -1226,7 +1233,7 @@ async function boot(){const ld=$('#ld');
  catch(e){ld.className='on er';$('#ldt').textContent='Gagal membaca database';$('#ldm').className='m e';$('#ldm').textContent=(e&&e.message)||'Koneksi gagal.';$('#ldr').disabled=false}}
 $('#ldr').onclick=boot;boot();
 // versi aplikasi: sama dengan VER di sw.js (header, footer, dan cache service worker)
-const APP_VER='1.7.0';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
+const APP_VER='1.7.2';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
 {const hv=document.getElementById('hv'),C=['#ff4343','#ffcc00','#ffffff'];let k=0;hv.style.color=C[0];setInterval(()=>{k=(k+1)%3;hv.style.color=C[k]},1000)}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
