@@ -90,7 +90,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 .kvdd{position:relative;display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px;text-align:center;min-width:0;line-height:1.25}.c.isi .kvdd>button{width:100%;height:36px;padding:0 8px;font-size:13px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kvdd .pp{position:fixed;top:0;left:0;width:max-content;z-index:60;margin:0;background:var(--pn);border:1px solid var(--line);border-radius:6px;padding:4px 8px;box-shadow:0 6px 18px rgba(0,0,0,.45);text-align:left}.kvdd .pp[hidden]{display:none}.c.isi.kvi .kvdd .pp label.ck{height:34px}
 .kvh0 input.sm{width:38px;height:26px;padding:0 4px;text-align:center;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;background:var(--pn2);color:var(--ink)}
 </style></head><body><div id="ld" class="on" role="status" aria-live="polite"><div class="sp"></div><div class="t" id="ldt">Membaca database...</div><div class="m" id="ldm">Menghubungkan ke database...</div><button type="button" id="ldr">Sinkron ulang</button></div><main>
-<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.7.2</a></h1></div>
+<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.7.5</a></h1></div>
 <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" class="on" aria-selected="true">Rekap</button><button type="button" role="tab" id="t4" aria-selected="false">Trend Termin</button></div>
 <div id="pg1"><button type="button" class="po1" id="bm" style="margin-bottom:12px">Master</button><section class="p gen"><div id="sm"></div></section><div class="po2"><button type="button" class="po1" id="bd">Alokasi DPD</button><button type="button" class="po1" id="bk">Alokasi Kanvas</button></div></div>
 <div id="pop" hidden><div class="pb"><div class="ph"><b id="pt"></b><button type="button" id="pc" aria-label="Tutup">&#10005;</button></div>
@@ -123,7 +123,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 <div id="al_hp" class="hp" hidden>
 <b>Stock akhir</b><span>Tarikan LWA Stock Akhir</span>
 <b>Plan picking</b><span>TOKO, PLAN</span>
-<b>Sudah alokasi</b><span>GAB (12 karakter), PLU (8), atau TOKO (4)</span>
+<b>Sudah alokasi</b><span>GAB (12 karakter), PLU (8), atau TOKO (4). Kolom QTY (opsional): GAB dicocokkan dengan GAB, TOKO dengan TOKO, PLU dengan PLU. Sisa dikurangi qty yang cocok dulu, alokasi dihitung bila sisa masih lebih dari 0. Baris yang cocok tetapi qty-nya kosong tidak ikut dialokasi</span>
 </div>
 <div class="m" id="al_um" style="margin-top:8px;white-space:normal"></div><div id="al_ul" style="margin-top:6px"></div></section>
 <section class="p gen" style="overflow:visible"><div class="alt">Alokasi</div><div class="alg">
@@ -162,7 +162,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 </div>
 </div></div>
 <div id="pg4" hidden><section class="p gen"><div class="sg"><button type="button" class="g on" data-v="k">Kumulatif</button><button type="button" class="g" data-v="h">Per hari</button></div><div class="m" id="trn" style="margin:0 0 8px;white-space:normal"></div><div class="trw" id="trw"></div></section></div>
-<footer>Resep Rahasia Krabby Patty <span id="fv">v1.7.2</span> @2026 &bull; Zie Project</footer>
+<footer>Resep Rahasia Krabby Patty <span id="fv">v1.7.5</span> @2026 &bull; Zie Project</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.5/html2canvas.min.js"></script>
@@ -593,6 +593,10 @@ function alkPlan(r){const h=alkHead(r,isTk);if(!h)throw Error('Kolom TOKO tidak 
 function alkDone(r){const h=alkHead(r,x=>x==='GAB'),st=new Set();
  if(h){const ig=h[0].indexOf('GAB');for(const x of h[1]){const k=K(x[ig]);if(k)st.add(k)}return st}
  for(const x of r){const k=K((x||[])[0]);if(k&&N(k)!=='GAB')st.add(k)}return st}
+// Qty per GAB dari file Sudah alokasi (kolom QTY / QTY GAB / QTY ALOK, opsional). Map: kunci -> total qty, null bila tidak ada qty
+function alkDoneQty(r){const h=alkHead(r,x=>x==='GAB'),m=new Map(),hasQ=v=>v!=null&&String(v).trim()!==''&&!isNaN(NUM(v)),add=(k,v)=>{if(!k)return;const o=m.get(k);m.set(k,hasQ(v)?(o||0)+NUM(v):(o===undefined?null:o))};
+ if(h){const ig=h[0].indexOf('GAB'),iq=pick(h[0],x=>x==='QTY',x=>/^QTY[ _]?(GAB|ALOK|ALOKASI)$/.test(x),x=>x.startsWith('QTY'));for(const x of h[1])add(K(x[ig]),iq>=0?x[iq]:null);return m}
+ for(const x of r){const k=K((x||[])[0]);if(k&&N(k)!=='GAB')add(k,(x||[])[1])}return m}
 const PAR={stock:r=>fn(alkStock(r).size)+' PLU',plan:r=>fn(alkPlan(r).size)+' toko plan = 1',done:r=>fn(alkDone(r).size)+' baris'},AKEYS=['stock','plan','done'];
 const ALKN={stock:['Stock akhir','PLU'],plan:['Plan picking','toko'],done:['Sudah alokasi','baris']};
 async function alkStat(){const box=$('#al_src');box.innerHTML='';
@@ -722,11 +726,13 @@ async function alkCalc(){const jm=$('#al_msg'),go=$('#al_go'),out=$('#al_res');g
   if(!sk)throw Error('Upload Stock akhir dulu.');if(!pl)throw Error('Upload Plan picking dulu.');
   const sa='belum';
   jm.textContent='Menghitung alokasi...';await tick();
-  const ST=alkStock(sk.rows),ST7=alkStock7(ST),PL=alkPlan(pl.rows),DN=dn?alkDone(dn.rows):null,T0=tk||new Map(),M0=ms||new Map(),I0=im||new Map(),P=np?np.m:new Map(),
+  const ST=alkStock(sk.rows),ST7=alkStock7(ST),PL=alkPlan(pl.rows),DN=dn?alkDone(dn.rows):null,DQ=dn?alkDoneQty(dn.rows):null,T0=tk||new Map(),M0=ms||new Map(),I0=im||new Map(),P=np?np.m:new Map(),
    XZ=new Set(ALK.ex.zona),X1=new Set(ALK.ex.pola1),X2=new Set(ALK.ex.pola2),nat=(ALK.ket||'all')==='nataru',mq=ALK.mq>0?ALK.mq:null,mqb=ALK.mqb>0?ALK.mqb:null,mqs=ALK.mqs>0?ALK.mqs:null,mxs=ALK.mxs>0?ALK.mxs:null,mxb=ALK.mxb>0?ALK.mxb:null,mi=ALK.mi>0?ALK.mi:null,mnb=ALK.mnb>0?ALK.mnb:null,mrk=ALK.mrk>0?ALK.mrk:null,mqr=ALK.mqr>0?ALK.mqr:null,mr=ALK.mr>0?ALK.mr:0,ps=100,
    used=new Map(),stop=new Set(),rows=[],seen=new Set(),hit=new Set(),t2=v=>String(z(v)).trim(),minStock=ALK.ms==null?null:Math.max(0,Number(ALK.ms));let i=0,lolos=0;
   // isi file Sudah alokasi dikenali dari panjangnya: 12 = GAB, 8 = PLU, 4 = TOKO (salah satu cocok = sudah alokasi)
-  const DNP=new Set(),DNT=new Set();if(DN)for(const g of DN){if(g.length===8)DNP.add(PK(g));else if(g.length===4)DNT.add(g.toUpperCase())}
+  const DNP=new Set(),DNT=new Set(),QG=new Map(),QP=new Map(),QT=new Map();if(DN)for(const g of DN){if(g.length===8)DNP.add(PK(g));else if(g.length===4)DNT.add(g.toUpperCase())}
+  // qty per jenis (GAB 12 / PLU 8 / TOKO 4) dari file Sudah alokasi; null = baris ada tetapi qty kosong
+  if(DQ)for(const[g,v]of DQ){const M=g.length===8?QP:g.length===4?QT:QG,k=g.length===8?PK(g):g.length===4?g.toUpperCase():g,o=M.get(k);M.set(k,v==null?(o===undefined?null:o):(o||0)+v)}
   // Urutan prioritas stok (semua item): persentase total NPB terhadap target (QTY_TGT) dari terkecil ke terbesar; NPB belum ada / 0 = 0% jadi paling depan; target 0 paling belakang. Sama persen = urutan asli.
   const rasio=([g,v])=>{const n=P.get(g),q=v[4],b=n?NUM(n[1]):0;return q>0?b/q:Infinity},
    targetRows=[...tg].map((x,i)=>[x,rasio(x),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
@@ -738,9 +744,12 @@ async function alkCalc(){const jm=$('#al_msg'),go=$('#al_go'),out=$('#al_res');g
    // Min stock (PCS) hanya untuk item Non Bulky (bukan Basic, bukan zona Bulky)
    if(minStock!=null&&stock<minStock&&p1.toLowerCase()!=='basic'&&zk(zn)!=='Bulky')continue;
    if(nat&&p1.toLowerCase()!=='basic'&&N(z(I[3]))!=='NATARU')continue;
-   if(DN){const has=DN.has(gab)||DNP.has(PK(p))||DNT.has(K(t).toUpperCase());if(sa==='sudah'&&!has||sa==='belum'&&has)continue}
+   // Qty (opsional) dicocokkan per jenis: GAB dengan GAB, TOKO dengan TOKO, PRDCD dengan PRDCD (GAB diutamakan). Sisa dikurangi qty yang cocok dulu, lalu dihitung alokasi.
+   // Dibuang bila (a) ada yang cocok tetapi qty-nya tidak ada, atau (b) sisa - qty <= 0
+   let gq=0;if(DN){const mq2=[],a1=QG.get(gab),b1=QP.get(PK(p)),c1=QT.get(K(t).toUpperCase());if(a1!==undefined)mq2.push(a1);else{if(b1!==undefined)mq2.push(b1);if(c1!==undefined)mq2.push(c1)}// GAB lebih diutamakan: bila GAB-nya ada di file, hanya qty GAB yang dipakai (tidak dicocokkan lewat toko atau PRDCD saja); toko/PRDCD dipakai hanya bila GAB-nya tidak ada
+    if(mq2.length){if(mq2.some(v=>v==null))continue;gq=mq2.reduce((x,y)=>x+y,0);const nn=P.get(gab)||[0,0];if(Q-nn[1]-gq<=0)continue}}
    lolos++;
-   const mn=NUM(M[6]),fr=NUM(M[3]),ac=NUM(M[4]),n=P.get(gab)||[0,0],AB=n[0],AI=n[1]-AB,sisa=Q-(AB+AI);
+   const mn=NUM(M[6]),fr=NUM(M[3]),ac=NUM(M[4]),n=P.get(gab)||[0,0],AB=n[0],AI=n[1]-AB,sisa=Q-(AB+AI)-gq;
    // Max stock (ctn): item Basic memakai isian Basic; item Bulky non-Basic memakai isian Bulky; stock (ctn) di atas isian tidak dialokasikan
    {const bsc=p1.toLowerCase()==='basic',mx=bsc?mxb:zk(zn)==='Bulky'?mxs:null;if(mx!=null&&fr>0&&stock/fr>mx)continue}
    if(!(mn>0))continue;
@@ -753,7 +762,7 @@ async function alkCalc(){const jm=$('#al_msg'),go=$('#al_go'),out=$('#al_res');g
    // total alokasi item yang sama tidak boleh melebihi stock; setelah terlewati, baris berikutnya 0
    if(q>0){if(stop.has(pk))q=0;else{const u=(used.get(pk)||0)+q;if(u>stock){stop.add(pk);q=0}else used.set(pk,u)}}
    if(q<=0)continue;
-   const T=T0.get(t)||[];rows.push({al:z(M[2]),am:z(T[1]),kota:z(T[3]),t,nt:z(T[0]),gab,p,pk,desc:z(M[0]),zn,p1,p2,kt:z(I[3]),fr,mn,ac,stock,tg:target,npb:AB+AI,sisa,q,ctn:d(q,fr),rp:q*ac})}
+   const T=T0.get(t)||[];rows.push({al:z(M[2]),am:z(T[1]),kota:z(T[3]),t,nt:z(T[0]),gab,p,pk,desc:z(M[0]),zn,p1,p2,kt:z(I[3]),fr,mn,ac,stock,tg:target,npb:AB+AI+gq,sisa,q,ctn:d(q,fr),rp:q*ac})}
   // max item per zona, urut total rupiah alokasi terbesar
   // Min Rp: total Rp alokasi satu PLU (semua toko) harus >= isian; PLU di bawahnya dibuang sebelum Max item
   let res=rows;
@@ -1233,7 +1242,7 @@ async function boot(){const ld=$('#ld');
  catch(e){ld.className='on er';$('#ldt').textContent='Gagal membaca database';$('#ldm').className='m e';$('#ldm').textContent=(e&&e.message)||'Koneksi gagal.';$('#ldr').disabled=false}}
 $('#ldr').onclick=boot;boot();
 // versi aplikasi: sama dengan VER di sw.js (header, footer, dan cache service worker)
-const APP_VER='1.7.2';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
+const APP_VER='1.7.5';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
 {const hv=document.getElementById('hv'),C=['#ff4343','#ffcc00','#ffffff'];let k=0;hv.style.color=C[0];setInterval(()=>{k=(k+1)%3;hv.style.color=C[k]},1000)}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
