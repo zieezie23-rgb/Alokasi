@@ -90,7 +90,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 .kvdd{position:relative;display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px;text-align:center;min-width:0;line-height:1.25}.c.isi .kvdd>button{width:100%;height:36px;padding:0 8px;font-size:13px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kvdd .pp{position:fixed;top:0;left:0;width:max-content;z-index:60;margin:0;background:var(--pn);border:1px solid var(--line);border-radius:6px;padding:4px 8px;box-shadow:0 6px 18px rgba(0,0,0,.45);text-align:left}.kvdd .pp[hidden]{display:none}.c.isi.kvi .kvdd .pp label.ck{height:34px}
 .kvh0 input.sm{width:38px;height:26px;padding:0 4px;text-align:center;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;background:var(--pn2);color:var(--ink)}
 </style></head><body><div id="ld" class="on" role="status" aria-live="polite"><div class="sp"></div><div class="t" id="ldt">Membaca database...</div><div class="m" id="ldm">Menghubungkan ke database...</div><button type="button" id="ldr">Sinkron ulang</button></div><main>
-<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.7.6</a></h1></div>
+<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.7.7</a></h1></div>
 <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" class="on" aria-selected="true">Rekap</button><button type="button" role="tab" id="t4" aria-selected="false">Trend Termin</button></div>
 <div id="pg1"><button type="button" class="po1" id="bm" style="margin-bottom:12px">Master</button><section class="p gen"><div id="sm"></div></section><div class="po2"><button type="button" class="po1" id="bd">Alokasi DPD</button><button type="button" class="po1" id="bk">Alokasi Kanvas</button></div></div>
 <div id="pop" hidden><div class="pb"><div class="ph"><b id="pt"></b><button type="button" id="pc" aria-label="Tutup">&#10005;</button></div>
@@ -147,7 +147,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 <div id="kv_hp" class="hp" hidden>
 <b>Stock akhir</b><span>Tarikan LWA Stock Akhir</span>
 <b>Rute</b><span>Upload tiap alokasi (nama file memuat kata Rute): toko, ritase, CAR, dan kelompok paket (dipisah baris kosong)</span>
-<b>Sudah alokasi</b><span>GAB (12 karakter), PLU (8), atau TOKO (4). Yang ada di file ini tidak ikut dialokasi</span></div>
+<b>Sudah alokasi</b><span>GAB (12 karakter), PLU (8), atau TOKO (4). Kolom QTY (opsional): GAB dicocokkan dengan GAB, TOKO dengan TOKO, PLU dengan PLU (GAB diutamakan). Sisa dikurangi qty yang cocok dulu, alokasi dihitung bila sisa masih lebih dari 0. Baris yang cocok tetapi qty-nya kosong tidak ikut dialokasi</span></div>
 <div class="m" id="kv_um" style="margin-top:8px;white-space:normal"></div><div id="kv_ul" style="margin-top:6px"></div></section>
 <section class="p gen"><div class="kvh0"><div class="alt">Alokasi</div><div class="kck"><label class="ck" title="Pola 1 Terkait: tercentang = hanya item KET NATARU = NATARU, tidak = semua item Terkait ikut. Target = QTY_TGT"><input type="checkbox" id="kv_nat">Nataru</label><label class="ck" title="Hasil di bawah angka ini tidak ikut hitungan Kelipatan CTN (tetap diikutkan sebagai ctn bulat); mulai angka ini dibulatkan turun ke Kelipatan CTN"><input type="checkbox" id="kv_mq">&gt;=<input type="text" class="sm" id="kv_mv" inputmode="numeric" maxlength="2" value="10" aria-label="Batas ctn"></label><label class="ck" title="Daftar item RIT1 dan RIT2 dibuat sama"><input type="checkbox" id="kv_same">Item Sama</label><label class="ck" title="Rentang ctn per paket diperkecil: CAR A 90-110, CAR B 180-220, CAR C 190-230. Tidak tercentang: A 130-180, B 180-240, C 200-260"><input type="checkbox" id="kv_as">AMDK/SYRUP</label></div></div><div class="c isi kvi">
 <label>Min stock (ctn)<input type="number" id="kv_ms" min="0" step="1" inputmode="numeric"></label>
@@ -162,7 +162,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 </div>
 </div></div>
 <div id="pg4" hidden><section class="p gen"><div class="sg"><button type="button" class="g on" data-v="k">Kumulatif</button><button type="button" class="g" data-v="h">Per hari</button></div><div class="m" id="trn" style="margin:0 0 8px;white-space:normal"></div><div class="trw" id="trw"></div></section></div>
-<footer>Resep Rahasia Krabby Patty <span id="fv">v1.7.6</span> @2026 &bull; Zie Project</footer>
+<footer>Resep Rahasia Krabby Patty <span id="fv">v1.7.7</span> @2026 &bull; Zie Project</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.5/html2canvas.min.js"></script>
@@ -1095,11 +1095,13 @@ async function kvCalc(){const jm=$('#kv_msg'),go=$('#kv_go'),out=$('#kv_res');go
   if(!tg||!tg.size)throw Error('Data Target masih kosong. Upload Target di tab Master.');if(tgOld(tg))throw Error(TGOLD);
   if(!sk)throw Error('Upload Stock akhir dulu.');
   jm.textContent='Menghitung alokasi...';await tick();KV_CONC=false;KV_AS=!!KV.as;
-  const ST=alkStock(sk.rows),ST7=alkStock7(ST),RK=kvToko(rk.rows),KLP=new Set([...RK.values()].map(v=>v.kel)).size,DN=dn?alkDone(dn.rows):null,T0=tk||new Map(),M0=ms||new Map(),I0=im||new Map(),P=np?np.m:new Map(),
+  const ST=alkStock(sk.rows),ST7=alkStock7(ST),RK=kvToko(rk.rows),KLP=new Set([...RK.values()].map(v=>v.kel)).size,DN=dn?alkDone(dn.rows):null,DQ=dn?alkDoneQty(dn.rows):null,T0=tk||new Map(),M0=ms||new Map(),I0=im||new Map(),P=np?np.m:new Map(),
    nat=!!KV.nat,mc=KV.mq&&KV.mv>0?KV.mv:0,m5=mc>0,same=!!KV.same,mst=KV.ms>0?KV.ms:null,mxc=KV.mx>0?KV.mx:null,mxp=KV.mp>0?KV.mp:null,mi=KV.mi>0?KV.mi:null,kl=KV.kl>1?KV.kl:null,
    used=new Map(),stop=new Set(),rows=[],seen=new Set(),hit=new Set(),t2=v=>String(z(v)).trim();let i=0,lolos=0;
   if(RK.size>20&&KLP<2)throw Error('File Rute belum punya pemisah kelompok (baris kosong antar kelompok), jadi semua toko dianggap satu kelompok.');
-  const DNP=new Set(),DNT=new Set();if(DN)for(const g of DN){if(g.length===8)DNP.add(PK(g));else if(g.length===4)DNT.add(g.toUpperCase())}
+  const DNP=new Set(),DNT=new Set(),QG=new Map(),QP=new Map(),QT=new Map();if(DN)for(const g of DN){if(g.length===8)DNP.add(PK(g));else if(g.length===4)DNT.add(g.toUpperCase())}
+  // qty per jenis (GAB 12 / PLU 8 / TOKO 4) dari file Sudah alokasi; null = baris ada tetapi qty kosong
+  if(DQ)for(const[g,v]of DQ){const M=g.length===8?QP:g.length===4?QT:QG,k=g.length===8?PK(g):g.length===4?g.toUpperCase():g,o=M.get(k);M.set(k,v==null?(o===undefined?null:o):(o||0)+v)}
   for(const[gab,[t,p,A,Tm,Q]]of tg){
    if(++i%50000===0){jm.textContent='Menghitung: '+pc(i,tg.size);await tick()}
    const pk=PK(p),tu=K(t).toUpperCase();let stock=ST.get(pk);if(stock===undefined&&K(p).length<=7)stock=ST7.get(PK(K(p).slice(-7)));seen.add(pk);if(stock!=null)hit.add(pk);if(!(stock>=100)||!RK.has(tu))continue;
@@ -1107,9 +1109,12 @@ async function kvCalc(){const jm=$('#kv_msg'),go=$('#kv_go'),out=$('#kv_res');go
    // Pola 1 Terkait: hanya zona 14, 15, dan 21. Pola 1 Basic: semua zona kecuali yang tidak punya zona (kosong / 0), diikutkan semua walaupun belum masuk termin. Pola 1 lain tidak diikutkan
    const p1=String(z(I[1])).trim().toLowerCase(),zc=Number(zn);
    if(p1==='terkait'){if(zc!==14&&zc!==15&&zc!==21)continue;if(nat&&N(z(I[3]))!=='NATARU')continue}else if(p1==='basic'){if(zn===''||zc===0)continue}else continue;
-   if(DN&&(DN.has(gab)||DNP.has(PK(p))||DNT.has(tu)))continue;
+   // Qty (opsional) dicocokkan per jenis: GAB dengan GAB, TOKO dengan TOKO, PRDCD dengan PRDCD (GAB diutamakan; TOKO/PRDCD dipakai bila GAB-nya tidak ada di file).
+   // Dibuang bila (a) ada yang cocok tetapi qty-nya tidak ada, atau (b) sisa - qty <= 0
+   let gq=0;if(DN){const mq2=[],a1=QG.get(gab),b1=QP.get(PK(p)),c1=QT.get(tu);if(a1!==undefined)mq2.push(a1);else{if(b1!==undefined)mq2.push(b1);if(c1!==undefined)mq2.push(c1)}
+    if(mq2.length){if(mq2.some(v=>v==null))continue;gq=mq2.reduce((x,y)=>x+y,0);const nn=P.get(gab)||[0,0];if(Q-nn[1]-gq<=0)continue}}
    lolos++;
-   const mn=NUM(M[6]),fr=NUM(M[3]),ac=NUM(M[4]),n=P.get(gab)||[0,0],AB=n[0],AI=n[1]-AB,target=Q,npx=AB+AI,sisa=p1==='basic'?target-npx:Math.max(0,target-npx);
+   const mn=NUM(M[6]),fr=NUM(M[3]),ac=NUM(M[4]),n=P.get(gab)||[0,0],AB=n[0],AI=n[1]-AB,target=Q,npx=AB+AI+gq,sisa=p1==='basic'?target-npx:Math.max(0,target-npx);
    if(!(mn>0)||!(fr>0))continue;
    if(mst!=null&&!(stock/fr>=mst))continue;
    const cs=d(sisa,fr),q=kvQm(mxc!=null?Math.min(sisa,mxc*fr):sisa,fr,mn,kl,mc);if(q<=0)continue;
@@ -1242,7 +1247,7 @@ async function boot(){const ld=$('#ld');
  catch(e){ld.className='on er';$('#ldt').textContent='Gagal membaca database';$('#ldm').className='m e';$('#ldm').textContent=(e&&e.message)||'Koneksi gagal.';$('#ldr').disabled=false}}
 $('#ldr').onclick=boot;boot();
 // versi aplikasi: sama dengan VER di sw.js (header, footer, dan cache service worker)
-const APP_VER='1.7.6';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
+const APP_VER='1.7.7';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
 {const hv=document.getElementById('hv'),C=['#ff4343','#ffcc00','#ffffff'];let k=0;hv.style.color=C[0];setInterval(()=>{k=(k+1)%3;hv.style.color=C[k]},1000)}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
