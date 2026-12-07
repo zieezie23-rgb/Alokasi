@@ -89,8 +89,9 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 .isb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.isb button{height:38px;padding:0 6px;font-size:13px;font-weight:600;white-space:normal;line-height:1.15;position:relative}.isb button::after{content:'\25BE';margin-left:5px;font-size:10px;display:inline-block;transition:transform .15s}.isb button[aria-expanded=true]{border-color:var(--yel,#fc0);color:var(--yel,#fc0)}.isb button[aria-expanded=true]::after{transform:rotate(180deg)}.isp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--pn2)}.isp[hidden]{display:none}.isp label{white-space:normal;min-width:0;line-height:1.25}.isp input{width:100%;height:36px;padding:0 8px;min-width:0}.isgo{display:flex;gap:6px;align-items:flex-end;margin-top:12px}.isgo>*{flex:1 1 0;min-width:0;box-sizing:border-box;justify-content:center;text-align:center}.isgo a.dl{margin:0;height:36px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 14px;font-size:13px;white-space:nowrap}.isgo a.dl[hidden]{display:none}.kvb>*{flex:1 1 0;min-width:0;box-sizing:border-box}.kvb #kv_go{padding:0 14px}.isgo #al_go{height:36px;padding:0 14px}
 .kvdd{position:relative;display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px;text-align:center;min-width:0;line-height:1.25}.c.isi .kvdd>button{width:100%;height:36px;padding:0 8px;font-size:13px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kvdd .pp{position:fixed;top:0;left:0;width:max-content;z-index:60;margin:0;background:var(--pn);border:1px solid var(--line);border-radius:6px;padding:4px 8px;box-shadow:0 6px 18px rgba(0,0,0,.45);text-align:left}.kvdd .pp[hidden]{display:none}.c.isi.kvi .kvdd .pp label.ck{height:34px}
 .kvh0 input.sm{width:38px;height:26px;padding:0 4px;text-align:center;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;background:var(--pn2);color:var(--ink)}
+.ck2{margin-top:14px;border:1px solid var(--line);border-radius:4px;background:var(--pn2)}.ck2>summary{cursor:pointer;padding:8px 10px;font-size:14px;color:var(--ac2);font-weight:600}.ck2b{display:flex;gap:6px;padding:0 10px 8px}.ck2b input{flex:1 1 0;min-width:0}.ck2b input[id$=_ct]{flex:0 0 108px}.ck2 .m{white-space:normal;padding:0 10px 10px;font-size:13px;line-height:1.45;color:var(--ink)}.ck2 .m:empty{display:none}
 </style></head><body><div id="ld" class="on" role="status" aria-live="polite"><div class="sp"></div><div class="t" id="ldt">Membaca database...</div><div class="m" id="ldm">Menghubungkan ke database...</div><button type="button" id="ldr">Sinkron ulang</button></div><main>
-<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.7.7</a></h1></div>
+<div class="hw"><h1><img src="assets/icon.png" alt="" width="36" height="36" decoding="async"><span>Resep Rahasia Krabby Patty</span><a class="hv" id="hv" href="https://docs.google.com/spreadsheets/d/1sNZO22t6ZnRRiFcIFOpMFJiKqLt9BpcUGDLfw5qrQdg/edit?pli=1&amp;gid=0#gid=0" target="_blank" rel="noopener" title="Buka database">v1.7.8</a></h1></div>
 <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" class="on" aria-selected="true">Rekap</button><button type="button" role="tab" id="t4" aria-selected="false">Trend Termin</button></div>
 <div id="pg1"><button type="button" class="po1" id="bm" style="margin-bottom:12px">Master</button><section class="p gen"><div id="sm"></div></section><div class="po2"><button type="button" class="po1" id="bd">Alokasi DPD</button><button type="button" class="po1" id="bk">Alokasi Kanvas</button></div></div>
 <div id="pop" hidden><div class="pb"><div class="ph"><b id="pt"></b><button type="button" id="pc" aria-label="Tutup">&#10005;</button></div>
@@ -138,6 +139,7 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 <div class="isp" data-k="b" hidden><label>Max item (per zona)<input type="number" id="al_mi" min="0" step="1" inputmode="numeric"></label><label>Max qty (&times; minor)<input type="number" id="al_mqb" min="0" step="1" inputmode="numeric"></label><label>Max stock (ctn)<input type="number" id="al_mxs" min="0" step="1" inputmode="numeric"></label></div>
 <div class="isp" data-k="r" hidden><label>Max item (per zona)<input type="number" id="al_mrk" min="0" step="1" inputmode="numeric"></label><label>Max qty (&times; minor)<input type="number" id="al_mqr" min="0" step="1" inputmode="numeric"></label></div>
 <div class="isgo"><button id="al_go">Hitung alokasi</button><a class="dl" href="#" id="al_dl" hidden>Unduh</a></div>
+<details class="ck2" id="al_ck"><summary>Cek PLU</summary><div class="ck2b"><input type="text" id="al_cq" placeholder="PLU atau kata (mis. kurma)" autocomplete="off"><input type="text" id="al_ct" placeholder="Toko (opsional)" maxlength="4" autocomplete="off"><button type="button" class="g" id="al_cb">Cek</button></div><div class="m" id="al_co"></div></details>
 <div class="m" id="al_msg" style="margin-top:12px;white-space:normal"></div><div id="al_res" style="margin-top:12px;overflow-x:auto"></div></section>
 </div>
 <div id="pg5" hidden>
@@ -158,11 +160,12 @@ input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);borde
 <label title="Maksimal item (PLU) berbeda untuk tiap kategori yang dipilih di sebelahnya. Berlaku di tiap paket dan tiap rit. Kosong = tanpa batas">Kategori<input type="number" id="kv_gp" min="0" step="1" inputmode="numeric"></label>
 <div class="kvdd" title="Pilih kategori yang dibatasi (boleh lebih dari satu)"><span>Pilihan kategori</span><button type="button" id="kv_gc_b">Semua</button><div class="pp" id="kv_gc_p" hidden></div></div>
 <div class="kvb"><button id="kv_go">Hitung alokasi</button><a class="dl" href="#" id="kv_dl" hidden>Unduh</a></div></div>
+<details class="ck2" id="kv_ck"><summary>Cek PLU</summary><div class="ck2b"><input type="text" id="kv_cq" placeholder="PLU atau kata (mis. kurma)" autocomplete="off"><input type="text" id="kv_ct" placeholder="Toko (opsional)" maxlength="4" autocomplete="off"><button type="button" class="g" id="kv_cb">Cek</button></div><div class="m" id="kv_co"></div></details>
 <div class="m" id="kv_msg" style="margin-top:12px;white-space:normal"></div><div id="kv_res" style="margin-top:12px"></div></section>
 </div>
 </div></div>
 <div id="pg4" hidden><section class="p gen"><div class="sg"><button type="button" class="g on" data-v="k">Kumulatif</button><button type="button" class="g" data-v="h">Per hari</button></div><div class="m" id="trn" style="margin:0 0 8px;white-space:normal"></div><div class="trw" id="trw"></div></section></div>
-<footer>Resep Rahasia Krabby Patty <span id="fv">v1.7.7</span> @2026 &bull; Zie Project</footer>
+<footer>Resep Rahasia Krabby Patty <span id="fv">v1.7.8</span> @2026 &bull; Zie Project</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.5/html2canvas.min.js"></script>
@@ -717,6 +720,39 @@ function alkSheet(name,H,rows){
   ['xl/workbook.xml',HD+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+X(name)+'" sheetId="1" r:id="rId1"/></sheets></workbook>'],
   ['xl/_rels/workbook.xml.rels',HD+'<Relationships '+NS+'><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
   ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',out.join('')]])}
+// ---- Cek PLU: telusuri alasan sebuah PLU (atau semua PLU dengan kata tertentu di DESC/Pola) tidak terbentuk. Hanya aktif saat tombol Cek dipakai (CK terisi)
+let CK=null;
+function ckInit(M0,I0){if(!CK||CK.pk)return;const q=CK.q,dig=/^\d+$/.test(q),s=new Set(),nm=new Map();
+ for(const p of new Set([...M0.keys(),...I0.keys()])){const M=M0.get(p)||[],I=I0.get(p)||[];
+  const m=dig?PK(p)===PK(q):[M[0],I[0],I[1],I[2],I[3]].some(v=>v!=null&&String(v).toUpperCase().includes(q));
+  if(m){s.add(PK(p));nm.set(PK(p),[p,String(M[0]||I[0]||'')])}}
+ if(dig&&!s.size)s.add(PK(q));CK.pk=s;CK.nm=nm}
+function dbW(pk,t,m,smp){if(!CK||!CK.pk||!CK.pk.has(pk))return;if(CK.t&&K(t).toUpperCase()!==CK.t)return;
+ let g=CK.log.get(pk);if(!g)CK.log.set(pk,g=new Map());let r=g.get(m);if(!r)g.set(m,r={n:0,t:[]});r.n++;if(r.t.length<3)r.t.push(smp||K(t))}
+function ckShow(seen,res){const C=CK;if(!C||!C.pk)return;C.shown=1;const box=$('#'+C.box),E=esc,nf=v=>Number(v).toLocaleString('id-ID',{maximumFractionDigits:2}),tt=C.t?' di toko '+E(C.t):'';
+ if(!C.pk.size){box.innerHTML='Tidak ada PLU yang cocok dengan "'+E(C.q)+'" (dicari di PLU, DESC, Pola 1, Pola 2, dan KET NATARU pada Master/Item).';return}
+ const ok=new Map();for(const r of res){if(!C.pk.has(r.pk)||(C.t&&K(r.t).toUpperCase()!==C.t))continue;let g=ok.get(r.pk);if(!g)ok.set(r.pk,g={t:new Set(),q:0,c:0});g.t.add(r.t);g.q+=r.q;g.c+=r.ctn}
+ const lab=pk=>{const n=C.nm.get(pk);return n?n[0]+(n[1]?' '+n[1]:''):pk},top=pk=>{const g=C.log.get(pk);return g?[...g].sort((a,b)=>b[1].n-a[1].n):[]},
+  fmt=([m,v])=>E(m)+' <span style="color:var(--mut)">('+nf(v.n)+' toko, mis. '+E(v.t.join(', '))+')</span>';
+ const L=[...C.pk],yes=L.filter(pk=>ok.has(pk)),no=L.filter(pk=>!ok.has(pk));
+ let h='<div><b>'+nf(L.length)+' PLU cocok</b> dengan "'+E(C.q)+'"'+tt+': '+nf(yes.length)+' terbentuk, '+nf(no.length)+' tidak terbentuk.</div>';
+ if(L.length<=3){for(const pk of L){h+='<div style="margin-top:8px"><b>'+E(lab(pk))+'</b>';
+   if(!seen.has(pk))h+='<br>Tidak ada di data Target (cek kode PLU).';
+   else{const g=ok.get(pk);h+='<br>'+(g?'Terbentuk: '+nf(g.t.size)+' toko, '+nf(g.q)+' qty, '+nf(g.c)+' ctn.':'Tidak terbentuk'+tt+'.');
+    const tp=top(pk);if(tp.length)h+='<br>Gugur: '+tp.slice(0,6).map(x=>'<br>&bull; '+fmt(x)).join('');else if(!g)h+='<br>Tidak ada baris Target'+tt+' untuk PLU ini.'}
+   h+='</div>'}}
+ else{if(yes.length)h+='<div style="margin-top:8px">Terbentuk: '+nf(yes.length)+' PLU (mis. '+E(yes.slice(0,3).map(lab).join('; '))+')</div>';
+  const G=new Map();for(const pk of no){const tp=top(pk),k=!seen.has(pk)?'Tidak ada di data Target':tp.length?tp[0][0]:'Tidak ada baris Target'+tt;let g=G.get(k);if(!g)G.set(k,g=[]);g.push(pk)}
+  const gl=[...G].sort((a,b)=>b[1].length-a[1].length);
+  if(gl.length)h+='<div style="margin-top:8px">Penyebab utama PLU yang tidak terbentuk:</div>';
+  for(const[k,l]of gl.slice(0,8))h+='<div style="margin-top:6px">&bull; <b>'+nf(l.length)+' PLU</b>: '+E(k)+'<br><span style="color:var(--mut)">mis. '+E(l.slice(0,3).map(lab).join('; '))+'</span></div>';
+  if(gl.length>8)h+='<div style="margin-top:6px;color:var(--mut)">dan '+nf(gl.length-8)+' penyebab lain. Isi PLU tertentu untuk detail.</div>';
+  else h+='<div style="margin-top:8px;color:var(--mut)">Isi satu PLU (angka) untuk melihat semua alasan per toko.</div>'}
+ box.innerHTML=h}
+async function ckRun(P,run){const go=$('#'+P+'_go'),o=$('#'+P+'_co'),q=$('#'+P+'_cq').value.trim();if(go.disabled)return;
+ if(!q){o.textContent='Isi PLU atau kata dulu (mis. 12345678 atau kurma).';return}
+ o.textContent='Memeriksa... (menjalankan perhitungan alokasi)';CK={q:q.toUpperCase(),t:$('#'+P+'_ct').value.trim().toUpperCase(),box:P+'_co',pk:null,nm:null,log:new Map(),shown:0};
+ try{await run()}finally{if(!CK.shown)o.textContent='Pemeriksaan belum selesai: lihat pesan di atas (mis. file belum diupload, atau tidak ada baris yang memenuhi syarat).';CK=null}}
 let alkUrl=null,alkUrl2=null,alkUrl3=null,alkUrls=[];
 async function alkCalc(){const jm=$('#al_msg'),go=$('#al_go'),out=$('#al_res');go.disabled=true;out.innerHTML='';$('#al_dl').hidden=true;jm.className='m';
  try{if(!mrSet())throw Error('Isian Min Rp tidak dikenali. Contoh: 500rb, 1jt, 1,5jt.');
@@ -736,23 +772,24 @@ async function alkCalc(){const jm=$('#al_msg'),go=$('#al_go'),out=$('#al_res');g
   // Urutan prioritas stok (semua item): persentase total NPB terhadap target (QTY_TGT) dari terkecil ke terbesar; NPB belum ada / 0 = 0% jadi paling depan; target 0 paling belakang. Sama persen = urutan asli.
   const rasio=([g,v])=>{const n=P.get(g),q=v[4],b=n?NUM(n[1]):0;return q>0?b/q:Infinity},
    targetRows=[...tg].map((x,i)=>[x,rasio(x),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
+  ckInit(M0,I0);
   for(const[gab,[t,p,A,Tm,Q]]of targetRows){
    if(++i%50000===0){jm.textContent='Menghitung: '+pc(i,tg.size);await tick()}
-   const pk=PK(p);let stock=ST.get(pk);if(stock===undefined&&K(p).length<=7)stock=ST7.get(PK(K(p).slice(-7)));seen.add(pk);if(stock!=null)hit.add(pk);if(stock==null||!PL.has(K(t).toUpperCase()))continue;
+   const pk=PK(p);let stock=ST.get(pk);if(stock===undefined&&K(p).length<=7)stock=ST7.get(PK(K(p).slice(-7)));seen.add(pk);if(stock!=null)hit.add(pk);if(stock==null){CK&&CK.pk.has(pk)&&dbW(pk,t,'PLU tidak ada di file Stock akhir');continue}if(!PL.has(K(t).toUpperCase())){CK&&CK.pk.has(pk)&&dbW(pk,t,'Toko tidak ada di Plan picking, atau Plan bukan 1');continue}
    const M=M0.get(p)||[],I=I0.get(p)||[],zn=t2(M[1]),p1=t2(I[1]),p2=t2(I[2]);
-   if(XZ.has(zk(zn))||X1.has(p1)||X2.has(p2))continue;
+   if(XZ.has(zk(zn))){CK&&CK.pk.has(pk)&&dbW(pk,t,'Kategori zona "'+zk(zn)+'" (zona '+zn+') tidak dicentang');continue}if(X1.has(p1)){CK&&CK.pk.has(pk)&&dbW(pk,t,'Pola 1 "'+p1+'" tidak dicentang');continue}if(X2.has(p2)){CK&&CK.pk.has(pk)&&dbW(pk,t,'Pola 2 "'+p2+'" tidak dicentang');continue}
    // Min stock (PCS) hanya untuk item Non Bulky (bukan Basic, bukan zona Bulky)
-   if(minStock!=null&&stock<minStock&&p1.toLowerCase()!=='basic'&&zk(zn)!=='Bulky')continue;
-   if(nat&&p1.toLowerCase()!=='basic'&&N(z(I[3]))!=='NATARU')continue;
+   if(minStock!=null&&stock<minStock&&p1.toLowerCase()!=='basic'&&zk(zn)!=='Bulky'){CK&&CK.pk.has(pk)&&dbW(pk,t,'Stock '+fn(stock)+' pcs di bawah Min stock '+fn(minStock)+' pcs');continue}
+   if(nat&&p1.toLowerCase()!=='basic'&&N(z(I[3]))!=='NATARU'){CK&&CK.pk.has(pk)&&dbW(pk,t,'Ket Nataru = Nataru, tetapi KET NATARU item: "'+(t2(I[3])||'kosong')+'"');continue}
    // Qty (opsional) dicocokkan per jenis: GAB dengan GAB, TOKO dengan TOKO, PRDCD dengan PRDCD (GAB diutamakan). Sisa dikurangi qty yang cocok dulu, lalu dihitung alokasi.
    // Dibuang bila (a) ada yang cocok tetapi qty-nya tidak ada, atau (b) sisa - qty <= 0
    let gq=0;if(DN){const mq2=[],a1=QG.get(gab),b1=QP.get(PK(p)),c1=QT.get(K(t).toUpperCase());if(a1!==undefined)mq2.push(a1);else{if(b1!==undefined)mq2.push(b1);if(c1!==undefined)mq2.push(c1)}// GAB lebih diutamakan: bila GAB-nya ada di file, hanya qty GAB yang dipakai (tidak dicocokkan lewat toko atau PRDCD saja); toko/PRDCD dipakai hanya bila GAB-nya tidak ada
-    if(mq2.length){if(mq2.some(v=>v==null))continue;gq=mq2.reduce((x,y)=>x+y,0);const nn=P.get(gab)||[0,0];if(Q-nn[1]-gq<=0)continue}}
+    if(mq2.length){if(mq2.some(v=>v==null)){CK&&CK.pk.has(pk)&&dbW(pk,t,'File Sudah alokasi: baris cocok tetapi qty kosong');continue}gq=mq2.reduce((x,y)=>x+y,0);const nn=P.get(gab)||[0,0];if(Q-nn[1]-gq<=0){CK&&CK.pk.has(pk)&&dbW(pk,t,'File Sudah alokasi: sisa target dikurangi qty <= 0');continue}}}
    lolos++;
    const mn=NUM(M[6]),fr=NUM(M[3]),ac=NUM(M[4]),n=P.get(gab)||[0,0],AB=n[0],AI=n[1]-AB,sisa=Q-(AB+AI)-gq;
    // Max stock (ctn): item Basic memakai isian Basic; item Bulky non-Basic memakai isian Bulky; stock (ctn) di atas isian tidak dialokasikan
-   {const bsc=p1.toLowerCase()==='basic',mx=bsc?mxb:zk(zn)==='Bulky'?mxs:null;if(mx!=null&&fr>0&&stock/fr>mx)continue}
-   if(!(mn>0))continue;
+   {const bsc=p1.toLowerCase()==='basic',mx=bsc?mxb:zk(zn)==='Bulky'?mxs:null;if(mx!=null&&fr>0&&stock/fr>mx){CK&&CK.pk.has(pk)&&dbW(pk,t,'Stock '+fn(Math.round(stock/fr))+' ctn di atas Max stock '+fn(mx)+' ctn');continue}}
+   if(!(mn>0)){CK&&CK.pk.has(pk)&&dbW(pk,t,'Minor di Master kosong atau 0');continue}
    // TARGET=QTY_TGT, SISA=QTY_TGT-NPB total. Pilihan Nataru hanya menyaring item Terkait ber-KET NATARU = NATARU (item Basic tidak disaring)
    // QTY alokasi = MAX(0, TARGET x % TARGET - NPB), lalu dibulatkan turun ke kelipatan MINOR
    const target=Q;
@@ -760,19 +797,21 @@ async function alkCalc(){const jm=$('#al_msg'),go=$('#al_go'),out=$('#al_res');g
    let q=Math.floor(Math.max(0,dasar)/mn+1e-9)*mn;{// Max qty (x minor) per kelompok: Basic (POLA1 Basic) -> isian Basic; Bulky (zona 14/15/21, non Basic) -> isian Bulky; lainnya -> isian Non Bulky (zona 17 -> isian Rokok)
     const g=p1.toLowerCase()==='basic'?'s':zk(zn)==='Bulky'?'b':'n',xm=g==='s'?mqs:g==='b'?mqb:(Number(zn)===17?mqr:mq);if(xm!=null)q=Math.min(mn*xm,q)}
    // total alokasi item yang sama tidak boleh melebihi stock; setelah terlewati, baris berikutnya 0
-   if(q>0){if(stop.has(pk))q=0;else{const u=(used.get(pk)||0)+q;if(u>stock){stop.add(pk);q=0}else used.set(pk,u)}}
+   if(q<=0&&CK&&CK.pk.has(pk))dbW(pk,t,dasar<=0?'Sisa target 0 (NPB atau file Sudah alokasi sudah menutup target)':'Sisa lebih kecil dari 1 minor, dibulatkan jadi 0',t+' (sisa '+fn(dasar)+', minor '+fn(mn)+')');
+   if(q>0){if(stop.has(pk)){q=0;CK&&CK.pk.has(pk)&&dbW(pk,t,'Stock PLU sudah habis dipakai toko lain (urutan % NPB terkecil lebih dulu)')}else{const u=(used.get(pk)||0)+q;if(u>stock){stop.add(pk);q=0;CK&&CK.pk.has(pk)&&dbW(pk,t,'Total alokasi PLU melebihi stock ('+fn(stock)+' pcs), baris ini jadi 0')}else used.set(pk,u)}}
    if(q<=0)continue;
    const T=T0.get(t)||[];rows.push({al:z(M[2]),am:z(T[1]),kota:z(T[3]),t,nt:z(T[0]),gab,p,pk,desc:z(M[0]),zn,p1,p2,kt:z(I[3]),fr,mn,ac,stock,tg:target,npb:AB+AI+gq,sisa,q,ctn:d(q,fr),rp:q*ac})}
   // max item per zona, urut total rupiah alokasi terbesar
   // Min Rp: total Rp alokasi satu PLU (semua toko) harus >= isian; PLU di bawahnya dibuang sebelum Max item
   let res=rows;
   const nbk=r=>String(r.p1).toLowerCase()!=='basic'&&zk(r.zn)!=='Bulky';// Min Rp hanya untuk item Non Bulky
-  if(mr){const rp=new Map();for(const r of rows)rp.set(r.pk,(rp.get(r.pk)||0)+r.rp);res=rows.filter(r=>!nbk(r)||rp.get(r.pk)>=mr)}
+  if(mr){const rp=new Map();for(const r of rows)rp.set(r.pk,(rp.get(r.pk)||0)+r.rp);res=rows.filter(r=>{const ok=!nbk(r)||rp.get(r.pk)>=mr;if(!ok&&CK&&CK.pk.has(r.pk))dbW(r.pk,r.t,'Min Rp: total Rp PLU '+fn(Math.round(rp.get(r.pk)))+' di bawah isian '+fn(mr));return ok})}
   // Max item per zona, urut total Rp terbesar: item Bulky (non Basic) memakai isian Bulky, item Rokok (zona 17, non Basic) memakai isian Rokok (kosong = ikut isian Non Bulky), item non Bulky lainnya (non Basic) memakai isian Non Bulky; item Basic tidak dibatasi
   const gz=zn=>{const k=zk(zn);return k==='Bulky'?'b':k==='Rokok'?'r':'n'},mxG=r=>String(r.p1).toLowerCase()==='basic'?null:gz(r.zn),mxL={b:mi,n:mnb,r:mrk!=null?mrk:mnb};
   if(mi!=null||mnb!=null||mrk!=null){const zm=new Map();for(const r of res){const g=mxG(r);if(!g||mxL[g]==null)continue;let m=zm.get(r.zn);if(!m)zm.set(r.zn,m=new Map());m.set(r.pk,(m.get(r.pk)||0)+r.rp)}
-   const keep=new Set();for(const[zn,m]of zm){const lim=mxL[gz(zn)];[...m].sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,lim).forEach(([pk])=>keep.add(zn+'\u0001'+pk))}
-   res=res.filter(r=>{const g=mxG(r);return !g||mxL[g]==null||keep.has(r.zn+'\u0001'+r.pk)})}
+   const keep=new Set(),rkm=new Map();for(const[zn,m]of zm){const lim=mxL[gz(zn)],so=[...m].sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));so.forEach(([pk],i)=>{if(i<lim)keep.add(zn+'\u0001'+pk);else rkm.set(zn+'\u0001'+pk,[i+1,so.length,lim])})}
+   res=res.filter(r=>{const g=mxG(r),ok=!g||mxL[g]==null||keep.has(r.zn+'\u0001'+r.pk);if(!ok&&CK&&CK.pk.has(r.pk)){const k=rkm.get(r.zn+'\u0001'+r.pk)||[0,0,0];dbW(r.pk,r.t,'Max item zona '+r.zn+': PLU peringkat '+k[0]+' dari '+k[1]+' (batas '+k[2]+', urut total Rp terbesar)')}return ok})}
+  ckShow(seen,res);
   const dg=' PLU Target ditemukan di stock akhir: '+fn(hit.size)+' dari '+fn(seen.size)+'.';
   if(!res.length){jm.textContent='Tidak ada baris alokasi yang memenuhi syarat ('+fn(lolos)+' baris lolos filter).'+dg;go.disabled=false;return}
   const A=new Set(),Z=new Map();let tq=0,tc=0,tr=0;
@@ -1102,22 +1141,23 @@ async function kvCalc(){const jm=$('#kv_msg'),go=$('#kv_go'),out=$('#kv_res');go
   const DNP=new Set(),DNT=new Set(),QG=new Map(),QP=new Map(),QT=new Map();if(DN)for(const g of DN){if(g.length===8)DNP.add(PK(g));else if(g.length===4)DNT.add(g.toUpperCase())}
   // qty per jenis (GAB 12 / PLU 8 / TOKO 4) dari file Sudah alokasi; null = baris ada tetapi qty kosong
   if(DQ)for(const[g,v]of DQ){const M=g.length===8?QP:g.length===4?QT:QG,k=g.length===8?PK(g):g.length===4?g.toUpperCase():g,o=M.get(k);M.set(k,v==null?(o===undefined?null:o):(o||0)+v)}
+  ckInit(M0,I0);
   for(const[gab,[t,p,A,Tm,Q]]of tg){
    if(++i%50000===0){jm.textContent='Menghitung: '+pc(i,tg.size);await tick()}
-   const pk=PK(p),tu=K(t).toUpperCase();let stock=ST.get(pk);if(stock===undefined&&K(p).length<=7)stock=ST7.get(PK(K(p).slice(-7)));seen.add(pk);if(stock!=null)hit.add(pk);if(!(stock>=100)||!RK.has(tu))continue;
+   const pk=PK(p),tu=K(t).toUpperCase();let stock=ST.get(pk);if(stock===undefined&&K(p).length<=7)stock=ST7.get(PK(K(p).slice(-7)));seen.add(pk);if(stock!=null)hit.add(pk);if(stock==null){CK&&CK.pk.has(pk)&&dbW(pk,t,'PLU tidak ada di file Stock akhir');continue}if(!(stock>=100)){CK&&CK.pk.has(pk)&&dbW(pk,t,'Stock '+fn(stock)+' pcs di bawah batas tetap Kanvas (100 pcs)');continue}if(!RK.has(tu)){CK&&CK.pk.has(pk)&&dbW(pk,t,'Toko tidak ada di file Rute');continue}
    const M=M0.get(p)||[],I=I0.get(p)||[],zn=t2(M[1]);
    // Pola 1 Terkait: hanya zona 14, 15, dan 21. Pola 1 Basic: semua zona kecuali yang tidak punya zona (kosong / 0), diikutkan semua walaupun belum masuk termin. Pola 1 lain tidak diikutkan
    const p1=String(z(I[1])).trim().toLowerCase(),zc=Number(zn);
-   if(p1==='terkait'){if(zc!==14&&zc!==15&&zc!==21)continue;if(nat&&N(z(I[3]))!=='NATARU')continue}else if(p1==='basic'){if(zn===''||zc===0)continue}else continue;
+   if(p1==='terkait'){if(zc!==14&&zc!==15&&zc!==21){CK&&CK.pk.has(pk)&&dbW(pk,t,'Pola 1 Terkait hanya zona 14, 15, 21 (zona item: '+(zn||'kosong')+')');continue}if(nat&&N(z(I[3]))!=='NATARU'){CK&&CK.pk.has(pk)&&dbW(pk,t,'Centang Nataru aktif, tetapi KET NATARU item: "'+(t2(I[3])||'kosong')+'"');continue}}else if(p1==='basic'){if(zn===''||zc===0){CK&&CK.pk.has(pk)&&dbW(pk,t,'Item Basic tanpa zona (kosong atau 0)');continue}}else{CK&&CK.pk.has(pk)&&dbW(pk,t,'Pola 1 "'+(p1||'kosong')+'" tidak diikutkan di Kanvas (hanya Basic dan Terkait)');continue}
    // Qty (opsional) dicocokkan per jenis: GAB dengan GAB, TOKO dengan TOKO, PRDCD dengan PRDCD (GAB diutamakan; TOKO/PRDCD dipakai bila GAB-nya tidak ada di file).
    // Dibuang bila (a) ada yang cocok tetapi qty-nya tidak ada, atau (b) sisa - qty <= 0
    let gq=0;if(DN){const mq2=[],a1=QG.get(gab),b1=QP.get(PK(p)),c1=QT.get(tu);if(a1!==undefined)mq2.push(a1);else{if(b1!==undefined)mq2.push(b1);if(c1!==undefined)mq2.push(c1)}
-    if(mq2.length){if(mq2.some(v=>v==null))continue;gq=mq2.reduce((x,y)=>x+y,0);const nn=P.get(gab)||[0,0];if(Q-nn[1]-gq<=0)continue}}
+    if(mq2.length){if(mq2.some(v=>v==null)){CK&&CK.pk.has(pk)&&dbW(pk,t,'File Sudah alokasi: baris cocok tetapi qty kosong');continue}gq=mq2.reduce((x,y)=>x+y,0);const nn=P.get(gab)||[0,0];if(Q-nn[1]-gq<=0){CK&&CK.pk.has(pk)&&dbW(pk,t,'File Sudah alokasi: sisa target dikurangi qty <= 0');continue}}}
    lolos++;
    const mn=NUM(M[6]),fr=NUM(M[3]),ac=NUM(M[4]),n=P.get(gab)||[0,0],AB=n[0],AI=n[1]-AB,target=Q,npx=AB+AI+gq,sisa=p1==='basic'?target-npx:Math.max(0,target-npx);
-   if(!(mn>0)||!(fr>0))continue;
-   if(mst!=null&&!(stock/fr>=mst))continue;
-   const cs=d(sisa,fr),q=kvQm(mxc!=null?Math.min(sisa,mxc*fr):sisa,fr,mn,kl,mc);if(q<=0)continue;
+   if(!(mn>0)||!(fr>0)){CK&&CK.pk.has(pk)&&dbW(pk,t,'Minor atau Frac di Master kosong atau 0');continue}
+   if(mst!=null&&!(stock/fr>=mst)){CK&&CK.pk.has(pk)&&dbW(pk,t,'Stock '+fn(Math.round(stock/fr))+' ctn di bawah Min stock '+fn(mst)+' ctn');continue}
+   const cs=d(sisa,fr),q=kvQm(mxc!=null?Math.min(sisa,mxc*fr):sisa,fr,mn,kl,mc);if(q<=0){CK&&CK.pk.has(pk)&&dbW(pk,t,sisa<=0?'Sisa target 0 (NPB atau file Sudah alokasi sudah menutup target)':'Qty jadi 0 setelah pembulatan minor / Kelipatan CTN / Max Ctn',t+' (sisa '+fn(sisa)+', minor '+fn(mn)+')');continue}
    const T=T0.get(t)||[],R=RK.get(tu)||{};rows.push({al:z(M[2]),am:z(T[1]),kota:z(T[3])||R.kota||'',t,nt:z(T[0])||R.nm||'',rit:R.rit||'',rit0:R.rit||'',car:R.car||'',jad:R.jad||'',zg:'K'+String(R.kel||0).padStart(2,'0'),kel:R.kel||0,carA:String(R.car||'').trim().toUpperCase()==='A',zn_:R.zn||'',gr_:R.gr||'',kec:R.kec||'',gab,p,pk,desc:z(M[0]),zn,kt:z(I[3]),fr,mn,ac,stock,cap:p1==='terkait'?Math.floor(stock*.9+1e-9):stock,tg:target,npb:npx,p1:p1.toUpperCase(),sisa,cs,q,un:mn,ctn:kvR(d(q,fr)),rp:q*ac})}
   // Max item berlaku per RIT: item dipilih bertahap (Basic dulu, baru Terkait) yang paling menambah jumlah paket per kelompok
   // (aturan paket: kvPack). Item yang tidak membantu terbentuknya paket tidak memakai slot; urutan ukuran qty hanya pemecah seri.
@@ -1142,12 +1182,12 @@ async function kvCalc(){const jm=$('#kv_msg'),go=$('#kv_go'),out=$('#kv_res');go
      if(!best)break;const it=g.get(best.pk);
      for(const[zk,zm]of it.z){const m=mrg(cur.get(zk)||new Map(),zm),v=npk(m,kvA(zk));cur.set(zk,m);cnt.set(zk,v[0]);prg.set(zk,v[1])}
      for(const rr of(rt==='*'?R.keys():[rt]))keep.add(rr+'\u0001'+best.pk);left.delete(best.pk);n++;jm.textContent='Memilih item: rit '+ri+' dari '+GR.length+' ('+n+'/'+mi+')';await tick()}}
-   res=res.filter(r=>keep.has(r.rit+'\u0001'+r.pk))}
+   res=res.filter(r=>{const ok=keep.has(r.rit+'\u0001'+r.pk);if(!ok&&CK&&CK.pk.has(r.pk))dbW(r.pk,r.t,'Tidak terpilih di Max item per RIT ('+mi+' item): item lain lebih membantu terbentuknya paket');return ok})}
   // ===== Penentuan paket: lihat urutan di atas kvTokoMin. Item Sama (bila dicentang) mengulang seluruh perhitungan dengan daftar item yang sama di tiap rit =====
   const hitung=r0=>{for(const r of r0){if(r.qo===undefined)r.qo=r.q;r.q=r.qo;r.ctn=kvR(d(r.q,r.fr));r.rp=r.q*r.ac}
    const R1=kvTokoMin(r0),G=kvKelompok(R1),{P,L}=kvBentukPaket(G);return kvNomor(kvPilihPaket(P,L,R1,{mxp,mc:0}),G,P)};
   jm.textContent='Membentuk paket...';await tick();
-  let B=hitung(res),base=res;const B0={np:B.np,mz:B.mz,uz:B.uz,nz_:B.nz_},skipN=B.skip;
+  const preP=res;let B=hitung(res),base=res;const B0={np:B.np,mz:B.mz,uz:B.uz,nz_:B.nz_},skipN=B.skip;
   if(same){let r0=res;for(let it=0;it<12;it++){const S=new Map();for(const r of B.res){const k=r.rit||'';let s=S.get(k);if(!s)S.set(k,s=new Set());s.add(r.pk)}
    if(S.size<2)break;let com=null;for(const s of S.values())com=com?new Set([...com].filter(x=>s.has(x))):new Set(s);
    let eq=true;for(const s of S.values())if(s.size!==com.size){eq=false;break}
@@ -1162,6 +1202,9 @@ async function kvCalc(){const jm=$('#kv_msg'),go=$('#kv_go'),out=$('#kv_res');go
    const low=new Set();for(const[k,g]of S)if(g.c+1e-9<kvLo(g.a))low.add(k);
    if(low.size){lowN=low.size;B.res=B.res.filter(r=>!low.has(r.paket));const ks=[...new Set(B.res.map(r=>r.paket))].sort(kvSrt),mp=new Map(ks.map((k,i)=>[k,'Paket '+(i+1)]));for(const r of B.res)r.paket=mp.get(r.paket)}}
   res=B.res;const{nz_,uz,uc}=B;
+  if(CK&&CK.pk){const fin=new Set(res.map(r=>r.pk+'\u0001'+r.t)),TT=new Map();for(const r of preP)TT.set(r.t,(TT.get(r.t)||0)+r.ctn);
+   for(const r of preP){if(!CK.pk.has(r.pk)||fin.has(r.pk+'\u0001'+r.t))continue;const tc=TT.get(r.t)||0;dbW(r.pk,r.t,tc<KV_TOKO?'Total ctn toko di bawah minimal '+KV_TOKO+' ctn, toko tidak diikutkan':'Tidak masuk paket akhir: kelompok rute belum cukup ctn untuk paket, tidak terpilih Max paket / stock, atau dibuang batas kategori',r.t+' ('+fn(Math.round(tc*10)/10)+' ctn)')}}
+  ckShow(seen,res);
   const pkTxt=uz?' '+fn(uz)+' dari '+fn(nz_)+' kelompok tidak memenuhi syarat paket ('+Number(uc).toLocaleString('id-ID',{maximumFractionDigits:0})+' ctn, tidak diikutkan).':'';
   const dg=' PLU Target ditemukan di stock akhir: '+fn(hit.size)+' dari '+fn(seen.size)+'.'+' Paket terbentuk sebelum stock/Max paket: '+fn(B0.np)+' ('+fn(B0.uz)+' dari '+fn(B0.nz_)+' kelompok belum bisa jadi paket); '+fn(skipN)+' paket tidak terpilih (Max paket / stock).'+(kgN?' Batas kategori ('+[...CS].join('/').toLowerCase()+') membuang '+fn(kgN)+' baris toko-item.':'')+(lowN?' '+fn(lowN)+' paket di bawah batas bawah dibuang.':'');
   if(!res.length){jm.textContent='Tidak ada baris alokasi yang memenuhi syarat ('+fn(lolos)+' baris lolos filter).'+pkTxt+dg;go.disabled=false;return}
@@ -1198,6 +1241,7 @@ async function kvCalc(){const jm=$('#kv_msg'),go=$('#kv_go'),out=$('#kv_res');go
  catch(e){jm.className='m e';jm.textContent=e.message}
  go.disabled=false}
 $('#kv_go').onclick=kvCalc;
+$('#al_cb').onclick=()=>ckRun('al',alkCalc);$('#kv_cb').onclick=()=>ckRun('kv',kvCalc);
 const _draw2=draw;draw=async function(){await _draw2();kvStat()};
 
 const _draw=draw;draw=async function(){await _draw();refreshSum();alkOpts();alkStat()};
@@ -1247,7 +1291,7 @@ async function boot(){const ld=$('#ld');
  catch(e){ld.className='on er';$('#ldt').textContent='Gagal membaca database';$('#ldm').className='m e';$('#ldm').textContent=(e&&e.message)||'Koneksi gagal.';$('#ldr').disabled=false}}
 $('#ldr').onclick=boot;boot();
 // versi aplikasi: sama dengan VER di sw.js (header, footer, dan cache service worker)
-const APP_VER='1.7.7';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
+const APP_VER='1.7.8';for(const id of['hv','fv']){const e=document.getElementById(id);if(e)e.textContent='v'+APP_VER}
 {const hv=document.getElementById('hv'),C=['#ff4343','#ffcc00','#ffffff'];let k=0;hv.style.color=C[0];setInterval(()=>{k=(k+1)%3;hv.style.color=C[k]},1000)}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
